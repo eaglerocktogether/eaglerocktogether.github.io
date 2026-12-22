@@ -1,0 +1,89 @@
+{{ define "title" }}{{ site.Title }}{{ end }}
+
+{{ define "header" }}
+{{ $mailto := partial "mailto.html" hugo.Data.emails.jurado }}
+<header class="hero" style="background-image: url('{{ site.Params.featured_image | relURL }}');">
+  {{ partial "nav.html" . }}
+  <div class="hero-text">
+    <p class="eyebrow">Colorado Boulevard · Eagle Rock, Los Angeles</p>
+    <h1>{{ .Params.heading }}</h1>
+    <p>{{ .Description }}</p>
+    <div class="hero-buttons">
+      <a class="button" href="{{ site.Params.petition }}" target="_blank" rel="noopener">Sign the petition</a>
+      <a class="button ghost-light" href="{{ $mailto | safeURL }}">Email Councilmember Jurado</a>
+      <a class="button ghost-light" href="{{ partial "mailto.html" hugo.Data.emails.metro | safeURL }}">Email Metro</a>
+      <a class="button ghost-light" href="#map-section">See what's changing</a>
+    </div>
+  </div>
+</header>
+{{ end }}
+
+{{ define "main" }}
+{{ $mailto := partial "mailto.html" hugo.Data.emails.jurado }}
+{{ $press := sort hugo.Data.press "date" "desc" }}
+<section class="section" id="about">
+  <div class="intro">
+    {{ range .Params.intro }}<p>{{ . }}</p>{{ end }}
+    <p><strong>{{ .Params.stance }}</strong></p>
+  </div>
+  <h2>What we're asking for</h2>
+  <p class="statement">{{ .Params.statement }}</p>
+  {{ with .Params.asks_intro }}<p class="lede">{{ . }}</p>{{ end }}
+  <div class="cards ask-cards">
+    {{ range .Params.asks }}
+      <div class="card">
+        <h3>{{ .title }}</h3>
+        <p>{{ $.RenderString .text }}</p>
+      </div>
+    {{ end }}
+  </div>
+  <p class="center"><a class="text-link" href="{{ "concerns/" | relURL }}">Read the community's full list of concerns &rarr;</a></p>
+</section>
+
+<section class="section dark" id="news">
+  <p class="eyebrow center">In the news</p>
+  <h2>Featured in the Los Angeles Times</h2>
+  <div class="cards">
+    {{ range where $press "featured" true }}
+      <a class="news-card" href="{{ .url }}" target="_blank" rel="noopener">
+        <span class="news-meta">{{ time.Format "January 2, 2006" .date }}{{ with .author }} · {{ . }}{{ end }}</span>
+        <h3>{{ .title }}</h3>
+        {{ with .quote }}<blockquote class="news-quote">{{ . }}</blockquote>{{ end }}
+        <span class="read">Read the story &rarr;</span>
+      </a>
+    {{ end }}
+  </div>
+  <p class="also">
+    Also covered by
+    {{ $others := slice }}
+    {{ range $press }}{{ if and (not (hasPrefix .outlet "Los Angeles Times")) (not (in $others .outlet)) }}{{ $others = $others | append .outlet }}{{ end }}{{ end }}
+    {{ delimit $others ", " ", and " }}.
+    <a href="{{ "media/" | relURL }}">See all coverage &rarr;</a>
+  </p>
+</section>
+
+<section class="section tinted" id="map-section">
+  <h2>What's changing on your street</h2>
+  <p class="lede">Tap the boulevard, a school, or a street to learn more and open Metro's 100% design plans for each segment.</p>
+  {{ partial "map.html" . }}
+</section>
+
+<section class="section" id="schools">
+  <h2>Driving kids to school?</h2>
+  <p class="lede">With left turns closed at most side streets, drop-off at Dahlia Heights Elementary and Eagle Rock Elementary changes. See the new routes in and out, street by street.</p>
+  <p class="center"><a class="button" href="{{ "schools/" | relURL }}">See how school drop-off changes</a></p>
+</section>
+
+<section class="section cta">
+  <h2>Let's get this right, together</h2>
+  <p>Add your name, tell the City and Metro what a safe, workable BRT looks like to you, and help your neighbors stay informed.</p>
+  <div class="hero-buttons">
+    <a class="button" href="{{ site.Params.petition }}" target="_blank" rel="noopener">Sign the petition</a>
+    <a class="button ghost" href="{{ $mailto | safeURL }}">Email Councilmember Jurado</a>
+    <a class="button ghost" href="{{ partial "mailto.html" hugo.Data.emails.metro | safeURL }}">Email Metro</a>
+    <a class="button ghost" href="{{ "get-involved/" | relURL }}">More ways to help</a>
+  </div>
+  <p class="small drafts-note">Want to read or edit the emails first? See the drafts to <a href="{{ "officials/#write" | relURL }}">Councilmember Jurado</a> and <a href="{{ "metro/#write" | relURL }}">Metro</a>.</p>
+  <p class="contact-line">Questions or stories to share? <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+</section>
+{{ end }}

@@ -1,0 +1,178 @@
+[
+ {
+  "n": 1,
+  "city": "North Hollywood",
+  "name": "North Hollywood Transit Station",
+  "lat": 34.168894,
+  "lon": -118.3766314,
+  "note": ""
+ },
+ {
+  "n": 2,
+  "city": "North Hollywood",
+  "name": "Vineland Av/Hesby St",
+  "lat": 34.161932,
+  "lon": -118.37034,
+  "note": ""
+ },
+ {
+  "n": 3,
+  "city": "Burbank",
+  "name": "Olive Av/Hollywood Wy",
+  "lat": 34.151925,
+  "lon": -118.339286,
+  "note": ""
+ },
+ {
+  "n": 4,
+  "city": "Burbank",
+  "name": "Alameda Av/Buena Vista St",
+  "lat": 34.158224,
+  "lon": -118.328138,
+  "note": ""
+ },
+ {
+  "n": 5,
+  "city": "Burbank",
+  "name": "Olive Av/Verdugo Av",
+  "lat": 34.168246,
+  "lon": -118.322071,
+  "note": ""
+ },
+ {
+  "n": 6,
+  "city": "Burbank",
+  "name": "Olive Av/Lake St",
+  "lat": 34.175546,
+  "lon": -118.314343,
+  "note": ""
+ },
+ {
+  "n": 7,
+  "city": "Burbank",
+  "name": "Olive Av/San Fernando Bl",
+  "lat": 34.18089,
+  "lon": -118.30872,
+  "note": ""
+ },
+ {
+  "n": 8,
+  "city": "Burbank",
+  "name": "Glenoaks Bl/Alameda Av",
+  "lat": 34.176766,
+  "lon": -118.29744,
+  "note": ""
+ },
+ {
+  "n": 9,
+  "city": "Glendale",
+  "name": "Glenoaks Bl/Western Av",
+  "lat": 34.171117,
+  "lon": -118.289684,
+  "note": ""
+ },
+ {
+  "n": 10,
+  "city": "Glendale",
+  "name": "Glenoaks Bl/Grandview Av",
+  "lat": 34.165071,
+  "lon": -118.281383,
+  "note": ""
+ },
+ {
+  "n": 11,
+  "city": "Glendale",
+  "name": "Glenoaks Bl/Pacific Av",
+  "lat": 34.159475,
+  "lon": -118.264104,
+  "note": ""
+ },
+ {
+  "n": 12,
+  "city": "Glendale",
+  "name": "Central Av/Lexington Dr",
+  "lat": 34.151717,
+  "lon": -118.257932,
+  "note": ""
+ },
+ {
+  "n": 13,
+  "city": "Glendale",
+  "name": "Broadway/Brand Bl",
+  "lat": 34.146288,
+  "lon": -118.255016,
+  "note": ""
+ },
+ {
+  "n": 14,
+  "city": "Glendale",
+  "name": "Broadway/Glendale Av",
+  "lat": 34.146351,
+  "lon": -118.247168,
+  "note": ""
+ },
+ {
+  "n": 15,
+  "city": "Glendale",
+  "name": "Broadway/Verdugo Rd",
+  "lat": 34.14616,
+  "lon": -118.235005,
+  "note": ""
+ },
+ {
+  "n": 16,
+  "city": "Eagle Rock",
+  "name": "EB Colorado Bl/Sierra Villa Dr & WB Colorado Bl/Lockhaven Av",
+  "lat": 34.14235,
+  "lon": -118.2236,
+  "note": "Eastbound and westbound platforms are at different cross streets."
+ },
+ {
+  "n": 17,
+  "city": "Eagle Rock",
+  "name": "Colorado Bl/Caspar Av",
+  "lat": 34.139156,
+  "lon": -118.2125,
+  "note": "Just east of Eagle Rock Blvd."
+ },
+ {
+  "n": 18,
+  "city": "Eagle Rock",
+  "name": "Colorado Bl/Mt. Royal Av",
+  "lat": 34.139434,
+  "lon": -118.2034,
+  "note": ""
+ },
+ {
+  "n": 19,
+  "city": "Pasadena",
+  "name": "Holly St/Arroyo Pw",
+  "lat": 34.147643,
+  "lon": -118.147636,
+  "note": ""
+ },
+ {
+  "n": 20,
+  "city": "Pasadena",
+  "name": "Colorado Bl/Los Robles Av",
+  "lat": 34.145854,
+  "lon": -118.141455,
+  "note": ""
+ },
+ {
+  "n": 21,
+  "city": "Pasadena",
+  "name": "Colorado Bl/Lake Av",
+  "lat": 34.145901,
+  "lon": -118.13235,
+  "note": ""
+ },
+ {
+  "n": 22,
+  "city": "Pasadena",
+  "name": "Hill Av/Green St",
+  "lat": 34.144632,
+  "lon": -118.121337,
+  "note": "Pasadena City College"
+ }
+]

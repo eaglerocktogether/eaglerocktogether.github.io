@@ -1,0 +1,53 @@
+<div class="map-wrap">
+  <div id="line-map" class="map line" role="region" aria-label="Map of the full North Hollywood to Pasadena BRT line and its 22 stations"
+       data-geojson="{{ "data/line.geojson" | relURL }}?v={{ now.Unix }}"></div>
+  <ul class="map-legend" aria-label="Map legend">
+    <li><span class="map-icon line-stop">1</span>BRT station, numbered west to east</li>
+    <li><span class="map-icon line-stop here">16</span>Eagle Rock stations</li>
+    <li><span class="swatch lane-two"></span>Dark blue: bus-only lanes both ways</li>
+    <li><span class="swatch lane-mixed"></span>Light blue: mixed flow both ways, buses share lanes with cars</li>
+    <li><span class="swatch route-split"></span>Half and half: a bus-only lane in one direction (dark), mixed flow in the other (light)</li>
+    <li><span class="swatch route-freeway"></span>Dashed: freeway, mixed flow</li>
+  </ul>
+  <p class="map-note">Tap a segment to see its lane setup. Outside Eagle Rock, the points where the setup changes are read off Metro's map, so they are approximate. Station locations are from Metro's station list. Lane setups are from Metro's bus lane configuration map (Feb. 2026, below), with Eagle Rock detail from the City's 100% plans. The line between stations is approximate.</p>
+  <div class="lane-list">
+    <h3>Where buses get their own lane, and where they share</h3>
+    <p class="map-note">Listed west to east.</p>
+    {{ $line := os.ReadFile "static/data/line.geojson" | transform.Unmarshal }}
+    {{ $routes := where $line.features "properties.kind" "route" }}
+    {{ $names := dict "lanes" "Bus-only lanes" "mixed" "Mixed flow" "split" "One of each" "freeway" "Freeway, mixed flow" }}
+    {{ $shown := slice }}
+    {{ range $routes }}{{ $city := .properties.city }}{{ if not (in $shown $city) }}{{ $shown = $shown | append $city }}
+    <h4>{{ $city }}</h4>
+    <ul>
+      {{ range where $routes "properties.city" $city }}{{ with .properties }}
+      <li><span class="swatch route-{{ .route }}"></span><span><strong>{{ index $names .route }}:</strong> {{ .where }}. <span class="lane-detail">{{ .text }}</span></span></li>
+      {{ end }}{{ end }}
+    </ul>
+    {{ end }}{{ end }}
+  </div>
+  <div class="station-list">
+    {{ $cities := slice }}
+    {{ range sort hugo.Data.stations "n" }}{{ if not (in $cities .city) }}{{ $cities = $cities | append .city }}{{ end }}{{ end }}
+    {{ range $cities }}
+      {{ $city := . }}
+      <div class="station-city{{ if eq $city "Eagle Rock" }} here{{ end }}">
+        <h3>{{ $city }}</h3>
+        <ol>
+          {{ range where (sort hugo.Data.stations "n") "city" $city }}
+            <li value="{{ .n }}"><a href="#line-map" data-station="{{ .lat }},{{ .lon }}">{{ .name }}</a>{{ with .note }}<span>{{ . }}</span>{{ end }}</li>
+          {{ end }}
+        </ol>
+      </div>
+    {{ end }}
+  </div>
+  <figure class="metro-config">
+    <a href="{{ "images/metro-bus-lane-configurations.png" | relURL }}" target="_blank" rel="noopener"><img src="{{ "images/metro-bus-lane-configurations.png" | relURL }}" alt="Metro's map of BRT lane configurations from North Hollywood to Pasadena. Red marks mixed flow; dashed red marks freeway-running mixed flow." loading="lazy"></a>
+    <figcaption>Metro's bus lane configuration map. Red is mixed flow; dashed red is mixed flow on the freeway. Source: LA Metro (Feb. 2026). Tap to enlarge.</figcaption>
+  </figure>
+  <div class="plan-links">
+    <a class="button small" href="{{ site.Params.plans.lane_map }}" target="_blank" rel="noopener">Metro's original in Dropbox</a>
+    <a class="button small ghost" href="{{ site.Params.plans.stations }}" target="_blank" rel="noopener">Metro's station list</a>
+  </div>
+</div>
+<script src="{{ "js/line-map.js" | relURL }}?v={{ now.Unix }}"></script>

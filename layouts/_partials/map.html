@@ -1,0 +1,32 @@
+{{ $full := false }}{{ if reflect.IsMap . }}{{ $full = .full }}{{ end }}
+<div class="map-wrap">
+  {{ if not $full }}<a class="button small map-open" href="{{ "map/" | relURL }}">Open the large map &rarr;</a>{{ end }}
+  <div id="map" class="map{{ if $full }} full{{ end }}" role="region" aria-label="Interactive map of the BRT changes on Colorado Boulevard and Broadway in Eagle Rock: car lanes, left turns, BRT stations, local bus stops, schools, and the Hill Drive bike route"
+       data-geojson="{{ "data/map.geojson" | relURL }}?v={{ now.Unix }}"
+       data-plans="{{ site.Params.plans.eagle_rock }}"
+       data-metro="{{ site.Params.plans.metro }}"></div>
+  <ul class="map-legend" aria-label="Map legend">
+    <li class="legend-wide"><span class="swatch-pair"><span style="background:#d7191c"></span><span style="background:#0072b2"></span></span>Colorado is drawn as two stripes: <strong>north stripe = westbound, south stripe = eastbound</strong></li>
+    <li><span class="swatch lane-one"></span>Red: 1 car lane</li>
+    <li><span class="swatch lane-two"></span>Dark blue: 2 car lanes plus a bus-only lane</li>
+    <li><span class="swatch lane-mixed"></span>Light blue: 2+ car lanes, buses share them (mixed flow)</li>
+    <li><span class="map-icon turn-lost">&times;</span>No left turns in or out</li>
+    <li><span class="map-icon turn-partial">&frac12;</span>Some left turns kept</li>
+    <li><span class="map-icon turn-kept">&check;</span>Left turns kept</li>
+    <li><span class="map-icon station">BRT</span>BRT station platform</li>
+    <li><span class="map-icon stop">B</span>Local Metro / DASH bus stop</li>
+    <li><span class="swatch cut"></span>Cut-through risk: Hill Dr, Las Flores Dr &amp; more</li>
+    <li><span class="swatch lfroute"></span>Left turn from eastbound Colorado that leads to Las Flores</li>
+    <li><span class="map-icon bikeicon">&#x1F6B2;</span><span class="swatch bikeroute"></span>Hill Drive bike route, linked to Colorado by Live Oak View, Eagle Rock Blvd, Eagle Vista and Monte Bonito</li>
+    <li><span class="map-icon school">&#x1F3EB;</span>School</li>
+    <li><span class="map-icon fire">FS</span>Fire Station 42</li>
+  </ul>
+  <p class="map-hint">Zoom in to see every street's left-turn label and the lane count each way.</p>
+  <p class="map-note">Tap or hover over any marker or colored line for details. Use the layer menu in the corner to show or hide groups. Made from the City's 100% signing and striping plans (July 2026) and Metro's Eagle Rock roll plot (Nov. 2026), downloaded Dec. 21, 2026.</p>
+  {{ if $full }}<div id="map-summary" class="map-summary"></div>{{ end }}
+  <div class="plan-links">
+    <a class="button small" href="{{ site.Params.plans.eagle_rock }}" target="_blank" rel="noopener">Eagle Rock 100% design plans</a>
+    {{ if $full }}<a class="button small ghost" href="#line">The full BRT line: all 22 stations</a>{{ else }}<a class="button small ghost" href="{{ "map/#line" | relURL }}">The full BRT line: all 22 stations</a>{{ end }}
+  </div>
+</div>
+<script src="{{ "js/map.js" | relURL }}?v={{ now.Unix }}"></script>

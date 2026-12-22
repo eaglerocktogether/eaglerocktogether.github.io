@@ -1,0 +1,40 @@
+# The email neighbors send to Metro from this website.
+#
+# Edit the recipients, subject, or body here. Every "Email Metro" button on the site,
+# and the editable draft on the Metro Resources page, update automatically.
+# The email to Councilmember Jurado works the same way: data/emails/jurado.yaml.
+#
+# - Keep [YOUR NAME] so senders remember to sign it.
+# - Leave a blank line between paragraphs.
+# - EagleRockTogether@gmail.com (the `email` setting in hugo.toml) is cc'd automatically.
+
+to:
+  - nohopasbrt@metro.net
+  - Accessibility@metro.net
+  - hartwells@metro.net
+  - AlsouqiY@metro.net
+  - coronas@metro.net
+  - EvansMa@metro.net
+  - AyalaSu@metro.net
+  - GarciaB6@metro.net
+  - CustomerRelations@metro.net
+  - info@metro-oig.net
+  - communityrelations@metro.net
+
+subject: "Working together on a safe, workable BRT for Eagle Rock"
+
+body: |
+  Dear Metro NoHo-Pasadena BRT team,
+
+  I'm writing because I want Eagle Rock, the City and Metro to work together on a BRT that is safe and workable for everyone. Eagle Rock wants a mixed-flow BRT route for the safety of cyclists and pedestrians.
+
+  Eagle Rock has no parallel commercial corridors to absorb additional traffic from a lane reduction on Colorado Boulevard. Instead, traffic will spill onto residential streets like Hill Drive and Yosemite Drive, creating serious pedestrian safety concerns.
+
+  Our high-performing public schools, including magnet programs and the IB program at Eagle Rock High, draw families and transfer students from across the area. Many students walk and many are driven, so safe crossings and streets that keep moving matter every school day.
+
+  At the November community meeting at Occidental College, Councilmember Jurado said that "just because we're supportive of it, it doesn't mean it should get a blank check." Pasadena's segment already uses mixed flow, and Burbank has pushed for it. Please work with us to revise the Eagle Rock segment into a mixed-flow plan that is ADA compliant and safe for pedestrians, and commission an independent, real-world traffic study, including Hill Drive and Yosemite Drive, before the City issues permits.
+
+  I live, work and worship in Eagle Rock, and I walk and drive kids to two schools here.
+
+  Sincerely,
+  [YOUR NAME]

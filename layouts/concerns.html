@@ -1,0 +1,84 @@
+{{ define "header" }}{{ partial "page-hero.html" . }}{{ end }}
+
+{{ define "main" }}
+{{ $home := site.Home.Params }}
+<section class="section">
+  <p class="intro">{{ .Params.intro }}</p>
+  <nav class="jump" aria-label="Jump to a section">
+    {{ range $i, $c := .Params.concerns }}<a href="#{{ .id }}">{{ (index $home.asks $i).title }}</a>{{ end }}
+    <a href="#codes">Codes</a>
+    <a href="#schools">Schools</a>
+    <a href="#streets">Streets &amp; intersections</a>
+    <a href="#sources">Sources</a>
+  </nav>
+  <p class="statement">{{ $home.statement }}</p>
+  <p class="lede">{{ $home.asks_intro }}</p>
+  <div class="concerns">
+    {{ range $i, $c := .Params.concerns }}
+      {{ $ask := index $home.asks $i }}
+      <article class="concern" id="{{ .id }}">
+        <h2>{{ $ask.title }}</h2>
+        <div class="concern-ask"><strong>What we're asking for</strong><p>{{ $.RenderString $ask.text }}</p></div>
+        {{ $.RenderString (dict "display" "block") .text }}
+      </article>
+    {{ end }}
+  </div>
+</section>
+
+<section class="section tinted" id="codes">
+  <h2>Codes the design must meet</h2>
+  <p class="lede">{{ .Params.codes_intro }}</p>
+  <dl class="codes">
+    {{ range .Params.codes }}<div><dt>{{ .name }}</dt><dd>{{ .text }}</dd></div>{{ end }}
+  </dl>
+</section>
+
+<section class="section" id="asks">
+  <h2>Add your voice</h2>
+  <p class="intro">{{ $home.stance }}</p>
+  <div class="hero-buttons">
+    <a class="button" href="{{ partial "mailto.html" hugo.Data.emails.jurado | safeURL }}">Email Councilmember Jurado</a>
+    <a class="button ghost" href="{{ partial "mailto.html" hugo.Data.emails.metro | safeURL }}">Email Metro</a>
+  </div>
+</section>
+
+<section class="section tinted split">
+  <figure class="photo">
+    <img src="{{ "images/colorado-blvd.jpg" | relURL }}" alt="A cyclist rides in the bike lane on Colorado Boulevard in Eagle Rock past a 25 mph school speed limit sign" width="1024" height="810" loading="lazy">
+    <figcaption>Colorado Boulevard today: a school zone, a bike lane, and a walkable business district.</figcaption>
+  </figure>
+  <div id="schools">
+    <h2>Schools near the corridor</h2>
+    <p>Eagle Rock's high-performing public schools, including magnet programs and an IB high school, draw families to the neighborhood and students from outside it. Seven schools sit within a few blocks of Colorado Boulevard. Kids walk, bike, and get dropped off along the streets that will absorb diverted traffic.</p>
+    <ul class="plain-list">
+      {{ range .Params.schools }}<li><strong>{{ .name }}</strong><span>{{ .address }}</span></li>{{ end }}
+    </ul>
+    <p><a class="text-link" href="{{ "schools/" | relURL }}">How drop-off routes change for Dahlia Heights and Eagle Rock Elementary &rarr;</a></p>
+  </div>
+</section>
+
+<section class="section" id="streets">
+  <h2>Streets &amp; intersections we're watching</h2>
+  <div class="two-col">
+    <div>
+      <h3>Residential streets at risk of cut-through traffic</h3>
+      <ul class="plain-list">{{ range .Params.streets }}<li>{{ . }}</li>{{ end }}</ul>
+    </div>
+    <div>
+      <h3>Intersections of concern</h3>
+      <ul class="plain-list">{{ range .Params.intersections }}<li>{{ . }}</li>{{ end }}</ul>
+    </div>
+  </div>
+  {{ partial "map.html" . }}
+  <p class="center small">Seeing a problem on a street that isn't listed? <a href="mailto:{{ site.Params.email }}?subject=Street%20of%20concern">Tell us</a> and we'll add it.</p>
+</section>
+
+<section class="section tinted" id="sources">
+  <h2>Sources</h2>
+  <ul class="sources">
+    {{ range .Params.sources }}
+      <li>{{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}{{ with .note }} <span>({{ . }})</span>{{ end }}</li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}

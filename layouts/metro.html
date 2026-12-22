@@ -1,0 +1,35 @@
+{{ define "header" }}{{ partial "page-hero.html" . }}{{ end }}
+
+{{ define "main" }}
+<section class="section" id="line">
+  <h2>Where the BRT goes: all 22 stations</h2>
+  <p class="lede">The North Hollywood to Pasadena BRT runs about 19 miles through North Hollywood, Burbank, Glendale, Eagle Rock and Pasadena. Tap a station name to find it on the map. For what changes street by street in Eagle Rock, see the <a href="{{ "map/" | relURL }}">Eagle Rock map</a>.</p>
+  {{ partial "line-map.html" . }}
+</section>
+
+<section class="section tinted">
+  <div class="doc-groups">
+    {{ range .Params.groups }}
+      <div class="doc-group">
+        <h2>{{ .title }}</h2>
+        {{ with .note }}<p class="note">{{ . }}</p>{{ end }}
+        <ul class="doc-list">
+          {{ range .items }}
+            <li>
+              <a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a>
+              {{ with .date }}<span>{{ . }}</span>{{ end }}
+            </li>
+          {{ end }}
+        </ul>
+      </div>
+    {{ end }}
+  </div>
+</section>
+
+<section class="section" id="write">
+  <h2>Email Metro</h2>
+  <p class="lede">Ask Metro to work together with Eagle Rock on a safe, workable BRT. Edit the draft below: add your name and a sentence about your street, your kids' school, your place of worship, or your business. Then send it.</p>
+  {{ partial "email-draft.html" (dict "email" hugo.Data.emails.metro "button" "Email Metro") }}
+  <p class="center small">The Email button opens your edited draft in your email app, addressed to the Metro BRT project team, Metro's accessibility, customer relations and community relations staff, and Metro's Inspector General, with <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a> copied so the community can follow up together. Using Gmail or another email website instead? Copy the addresses and the text and paste them into a new message.</p>
+</section>
+{{ end }}

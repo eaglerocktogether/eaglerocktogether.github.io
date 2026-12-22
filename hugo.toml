@@ -1,0 +1,65 @@
+baseURL = "https://eaglerocktogether.la/"
+locale = "en-us"
+title = "Eagle Rock Together"
+theme = "ananke"
+disableKinds = ["taxonomy", "term", "RSS", "section"]
+
+[params]
+description = "Eagle Rock neighbors working together for walkable streets, thriving local businesses and places of worship, and LA transit that keeps all of us moving."
+author = "Eagle Rock Together"
+featured_image = "images/hero.jpg"
+favicon = "favicon.svg"
+body_classes = "bg-white"
+email = "EagleRockTogether@gmail.com"
+petition = "https://www.change.org/p/protect-eagle-rock-withhold-brt-permits-until-metro-shares-full-project-details"
+copyright_year = "2026"
+
+[params.plans]
+eagle_rock = "https://www.dropbox.com/scl/fo/3tlwsvsfogwi83gxbp3lj/AK6XWMy8F-RXStZVXrnsWmg/Design%20Submittals%20REF/100%25/EAGLE%20ROCK?dl=0&rlkey=ohch4ad06e5nin5r4kbcqlihi&subfolder_nav_tracking=1"
+metro = "https://www.metro.net/projects/noho-pasadena-corridor/"
+stations = "https://cloud.sfmc.metro.net/NHTP_Station_Locations"
+lane_map = "https://www.dropbox.com/scl/fo/3tlwsvsfogwi83gxbp3lj/AMqLXs-mN-aT9W74IX3L480/Maps?dl=0&preview=NoHo+BRT+Bus+Lane+Configurations+Map.png&rlkey=ohch4ad06e5nin5r4kbcqlihi&subfolder_nav_tracking=1"
+
+[params.ananke]
+show_recent_posts = false
+custom_css = []
+
+[[menus.main]]
+name = "Home"
+url = "/"
+weight = 1
+
+[[menus.main]]
+name = "Community Concerns"
+url = "/concerns/"
+weight = 2
+
+[[menus.main]]
+name = "Map"
+url = "/map/"
+weight = 3
+
+[[menus.main]]
+name = "Schools"
+url = "/schools/"
+weight = 4
+
+[[menus.main]]
+name = "Elected Officials"
+url = "/officials/"
+weight = 5
+
+[[menus.main]]
+name = "Metro Resources"
+url = "/metro/"
+weight = 6
+
+[[menus.main]]
+name = "Media Coverage"
+url = "/media/"
+weight = 7
+
+[[menus.main]]
+name = "Get Involved"
+url = "/get-involved/"
+weight = 8

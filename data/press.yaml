@@ -1,0 +1,96 @@
+# Add new coverage anywhere in this list; pages sort by date automatically.
+# featured: true puts the story in the "In the news" spotlight on the home page.
+# kind: article | video | social | opinion
+# quote: optional, featured stories only. Copy the article's first line or subheadline word for word. Don't quote or name individual people.
+
+- date: 2026-12-06
+  outlet: Los Angeles Times
+  author: Steve Lopez
+  kind: opinion
+  featured: true
+  title: "On this L.A. boulevard, a big change is coming. Bus riders will love it. Drivers will fume"
+  quote: "If you could redesign Los Angeles, in terms of how people get to work, school, parks and stores, what would you create?"
+  url: https://www.latimes.com/california/story/2026-12-06/noho-pasadena-rapid-bus-riders-drivers-eagle-rock
+
+- date: 2026-11-27
+  outlet: The Center Square
+  author: Chris Woodward
+  kind: article
+  title: "Los Angeles residents criticize $429M public bus project"
+  url: https://www.thecentersquare.com/california/article_886a79ce-fd3e-4237-9783-40952ccb217c.html
+
+- date: 2026-11-24
+  outlet: Los Angeles Times (Instagram)
+  kind: social
+  title: "A new bus route along Colorado Boulevard from Pasadena to North Hollywood is under construction"
+  url: https://www.instagram.com/reels/DgIj9jTPmGO/
+
+- date: 2026-11-23
+  outlet: NBC Los Angeles
+  author: Lolita Lopez
+  kind: video
+  title: "Eagle Rock neighbors worry Metro bus-only lanes will hurt small businesses"
+  url: https://www.nbclosangeles.com/video/news/local/eagle-rock-neighbors-worry-metro-bus-only-lanes-will-hurt-small-businesses/3974505/
+
+- date: 2026-11-20
+  outlet: Los Angeles Times
+  author: Colleen Shalby
+  kind: article
+  featured: true
+  title: "Eagle Rock residents push back against bus lane on Colorado Boulevard"
+  quote: "Carrying signs proclaiming “No Bus Lane!,” Eagle Rock residents swarmed a public meeting Thursday night to push back on plans to create a dedicated busway through their community’s business district."
+  url: https://www.latimes.com/california/story/2026-11-20/eagle-rock-residents-push-back-against-bus-lane-on-colorado-boulevard
+
+- date: 2026-11-19
+  outlet: CBS Los Angeles
+  author: Tom Wait
+  kind: video
+  title: "Eagle Rock residents raise concerns about planned bus-only lanes"
+  url: https://www.cbsnews.com/losangeles/news/eagle-rock-residents-raise-concerns-about-planned-bus-only-lanes/
+
+- date: 2026-11-16
+  outlet: CityWatch LA
+  author: Mona Field
+  kind: opinion
+  title: "Eagle Rock Deserves Better: A $429 Million BRT Project Needs Community Accountability"
+  url: https://www.citywatchla.com/voices/33784-eagle-rock-deserves-better-a-429-million-brt-project-needs-community-accountability
+
+- date: 2026-11-03
+  outlet: The Eastsider
+  kind: article
+  title: "Eagle Rock BRT project could remove 14 trees, replace them with 86"
+  url: https://www.theeastsiderla.com/neighborhoods/eagle_rock/eagle-rock-brt-project-could-remove-14-trees-replace-them-with-86/article_43e93b09-2a82-4ed5-9ba2-9dcfec6c0d86.html
+
+- date: 2026-09-30
+  outlet: The Occidental
+  kind: article
+  title: "BRT project divides Eagle Rock community"
+  url: https://www.theoccidentalnews.com/community/2026/09/30/brt-project-divides-eagle-rock-community/2918530
+
+- date: 2026-09-09
+  outlet: Los Angeles Times
+  author: Colleen Shalby
+  kind: article
+  featured: true
+  title: "A bus lane through Eagle Rock is slated to open before the Olympics. Will it hurt businesses?"
+  quote: "Residents and small-business owners in Eagle Rock have for years questioned Metro’s plans to create a bus lane they believe will inundate the area with new traffic."
+  url: https://www.latimes.com/california/story/2026-09-09/will-bus-lane-before-olympics-create-new-problems-in-eagle-rock
+
+- date: 2026-09-09
+  outlet: The Eastsider
+  kind: article
+  title: "Can Eagle Rock get a traffic break during BRT construction?"
+  url: https://www.theeastsiderla.com/neighborhoods/eagle_rock/can-eagle-rock-get-a-traffic-break-during-brt-construction/article_55d6c706-a053-4f93-abc6-2bc9d8b5f3a5.html
+
+- date: 2026-07-20
+  outlet: Los Angeles Daily News
+  author: Steve Scauzillo
+  kind: article
+  title: "Could Burbank's legal fight over a North Hollywood-to-Pasadena bus line delay it past LA28?"
+  url: https://www.dailynews.com/2026/07/20/could-burbanks-legal-fight-over-a-north-hollywood-to-pasadena-bus-line-delay-it-past-olympics-2028-la-metro-says-it-could/
+
+- date: 2026-06-05
+  outlet: Glendale News-Press
+  kind: article
+  title: "Metro's Bus Rapid Transit breaks ground"
+  url: https://outlooknewspapers.com/glendalenewspress/metros-bus-rapid-transit-breaks-ground/article_faa11397-8060-4ae2-9e2e-ebcdd0e462c1.html

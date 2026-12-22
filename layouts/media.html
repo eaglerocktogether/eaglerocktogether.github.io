@@ -1,0 +1,11 @@
+{{ define "header" }}{{ partial "page-hero.html" . }}{{ end }}
+
+{{ define "main" }}
+{{ $press := sort hugo.Data.press "date" "desc" }}
+<section class="section">
+  <ol class="press-list">
+    {{ range $press }}{{ partial "press-item.html" . }}{{ end }}
+  </ol>
+  <p class="center small">Know of coverage we've missed? <a href="mailto:{{ site.Params.email }}?subject=Press%20coverage">Send us the link</a>.</p>
+</section>
+{{ end }}

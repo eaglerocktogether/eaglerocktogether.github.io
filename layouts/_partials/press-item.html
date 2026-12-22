@@ -1,0 +1,7 @@
+<li class="press-item{{ if .featured }} featured{{ end }}">
+  <time datetime="{{ .date }}">{{ time.Format "Jan 2, 2006" .date }}</time>
+  <div>
+    <p class="press-meta"><span class="outlet">{{ .outlet }}</span>{{ with .author }} · {{ . }}{{ end }}{{ if ne .kind "article" }} <span class="kind">{{ .kind }}</span>{{ end }}</p>
+    <a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a>
+  </div>
+</li>

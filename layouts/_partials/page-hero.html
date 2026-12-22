@@ -1,0 +1,7 @@
+{{ partial "nav.html" . }}
+<header class="page-hero">
+  <div class="page-hero-text">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+  </div>
+</header>

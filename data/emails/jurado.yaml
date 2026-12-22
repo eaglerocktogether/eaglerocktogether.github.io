@@ -1,0 +1,33 @@
+# The email neighbors send to Councilmember Jurado from this website.
+#
+# Edit the recipients, subject, or body here. Every "Email Councilmember Jurado"
+# button on the site, and the editable draft on the Elected Officials page, update automatically.
+# The email to Metro works the same way: data/emails/metro.yaml.
+#
+# - Keep [YOUR NAME] so senders remember to sign it.
+# - Leave a blank line between paragraphs.
+# - EagleRockTogether@gmail.com (the `email` setting in hugo.toml) is cc'd automatically.
+
+to:
+  - councilmember.jurado@lacity.org
+  - kevin.ocubillo@lacity.org
+  - alessandra.flores@lacity.org
+  - mason.santamaria@lacity.org
+
+subject: "Working together on a safe, workable BRT for Eagle Rock"
+
+body: |
+  Dear Councilmember Jurado,
+
+  I'm writing because I want Eagle Rock, your office and Metro to work together on a BRT that is safe and workable for everyone. Eagle Rock wants a mixed-flow BRT route for the safety of cyclists and pedestrians.
+
+  Eagle Rock has no parallel commercial corridors to absorb additional traffic from a lane reduction on Colorado Boulevard. Instead, traffic will spill onto residential streets like Hill Drive and Yosemite Drive, creating serious pedestrian safety concerns.
+
+  Our high-performing public schools, including magnet programs and the IB program at Eagle Rock High, draw families and transfer students from across the area. Many students walk and many are driven, so safe crossings and streets that keep moving matter every school day.
+
+  At the November community meeting at Occidental College, you said that "just because we're supportive of it, it doesn't mean it should get a blank check." I agree. Please bring Metro and neighbors together to resolve these safety concerns before the City issues permits for Colorado Boulevard.
+
+  I live, work and worship in Eagle Rock, and I walk and drive kids to two schools here.
+
+  Sincerely,
+  [YOUR NAME]

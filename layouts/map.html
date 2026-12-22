@@ -1,0 +1,15 @@
+{{ define "header" }}{{ partial "page-hero.html" . }}{{ end }}
+
+{{ define "main" }}
+<section class="section map-page" id="eagle-rock">
+  <h2>Eagle Rock: what changes on Colorado</h2>
+  <p class="lede">Car lanes, left turns, BRT stations, local bus stops and the Hill Drive bike route, from the City's 100% design plans. Tap any marker for details.</p>
+  {{ partial "map.html" (dict "page" . "full" true) }}
+</section>
+
+<section class="section tinted" id="line">
+  <h2>The full BRT line: all 22 stations</h2>
+  <p class="lede">The North Hollywood to Pasadena BRT runs about 19 miles through North Hollywood, Burbank, Glendale, Eagle Rock and Pasadena. Tap a station name to find it on the map.</p>
+  {{ partial "line-map.html" . }}
+</section>
+{{ end }}

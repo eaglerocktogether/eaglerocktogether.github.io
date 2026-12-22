@@ -1,0 +1,25 @@
+{{ define "header" }}{{ partial "page-hero.html" . }}{{ end }}
+
+{{ define "main" }}
+{{ $e := hugo.Data.emails.jurado }}
+<section class="section">
+  <div class="office">
+    <p class="eyebrow">Los Angeles City Council</p>
+    <h2><a href="{{ .Params.office_url }}" target="_blank" rel="noopener">{{ .Params.office }}</a></h2>
+    <p>Eagle Rock is in Council District 14. The City issues the permits Metro needs to build on Colorado Boulevard, so our Councilmember's office has real influence over what happens next.</p>
+    <ul class="chips">
+      {{ range $e.to }}<li><a href="mailto:{{ . }}">{{ . }}</a></li>{{ end }}
+    </ul>
+    {{ with .Params.letter_url }}
+      <p><a class="button small ghost" href="{{ . | relURL }}" target="_blank" rel="noopener">{{ $.Params.letter_title }}</a></p>
+    {{ end }}
+  </div>
+</section>
+
+<section class="section tinted" id="write">
+  <h2>Write to Councilmember Jurado</h2>
+  <p class="lede">Ask the Councilmember to work together with neighbors on a safe, workable BRT. Personal emails are the most effective. Edit the draft below: add your name and a sentence about your street, your kids' school, your place of worship, or your business. Then send it.</p>
+  {{ partial "email-draft.html" (dict "email" $e "button" "Email Councilmember Jurado") }}
+  <p class="center small">The Email button opens your edited draft in your email app, addressed to Councilmember Jurado and the CD14 team, with <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a> copied so we can count how many neighbors have written. Using Gmail or another email website instead? Copy the addresses and the text and paste them into a new message.</p>
+</section>
+{{ end }}

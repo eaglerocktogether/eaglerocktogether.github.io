@@ -1,0 +1,35 @@
+{{ define "header" }}{{ partial "page-hero.html" . }}{{ end }}
+
+{{ define "main" }}
+<section class="section">
+  <div class="cards actions">
+    {{ range .Params.actions }}
+      {{ $external := hasPrefix .url "http" }}
+      <div class="card">
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+        {{ if eq .url "#share" }}
+          <button class="button small" type="button" data-share="{{ site.BaseURL }}">{{ .button }}</button>
+        {{ else }}
+          <a class="button small" href="{{ if hasPrefix .url "/" }}{{ strings.TrimPrefix "/" .url | relURL }}{{ else }}{{ .url | safeURL }}{{ end }}"{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ .button }}</a>
+        {{ end }}
+      </div>
+    {{ end }}
+  </div>
+</section>
+
+<section class="section tinted cta">
+  <h2>Get in touch</h2>
+  <p>We're neighbors, not professionals, and every bit of help counts.</p>
+  <a class="button" href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
+</section>
+
+<script>
+document.querySelectorAll("[data-share]").forEach(b => b.addEventListener("click", async () => {
+  const url = b.dataset.share;
+  if (navigator.share) return navigator.share({ title: "Eagle Rock Together", url }).catch(() => {});
+  await navigator.clipboard.writeText(url);
+  b.textContent = "Link copied!";
+}));
+</script>
+{{ end }}

@@ -1,0 +1,9 @@
+{{ define "header" }}{{ partial "nav.html" . }}{{ end }}
+
+{{ define "main" }}
+<section class="section cta">
+  <h2>Page not found</h2>
+  <p>That page may have moved.</p>
+  <a class="button" href="{{ "" | relURL }}">Back to home</a>
+</section>
+{{ end }}

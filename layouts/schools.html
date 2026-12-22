@@ -1,0 +1,47 @@
+{{ define "header" }}{{ partial "page-hero.html" . }}{{ end }}
+
+{{ define "main" }}
+<section class="section">
+  <p class="intro">{{ .Params.intro }}</p>
+</section>
+{{ $colors := slice "#0072b2" "#d55e00" "#009e73" "#cc79a7" "#e69f00" "#56b4e9" "#1a1a1a" "#8c6d31" }}
+{{ range $i, $s := hugo.Data.school_routes }}
+<section class="section{{ if modBool $i 2 }} tinted{{ end }}" id="{{ $s.id }}">
+  <h2>{{ $s.name }}</h2>
+  <p class="lede">{{ $s.address }}. {{ index $.Params.notes $s.id }}</p>
+  <div class="school-layout">
+    <div id="school-map-{{ $s.id }}" class="map school-map" data-school="{{ $s.id }}" data-geojson="{{ "data/school_routes.geojson" | relURL }}?v={{ now.Unix }}" role="region" aria-label="Map of drop-off routes to {{ $s.name }}"></div>
+    <div class="route-list">
+      <h3>Getting there: what changes</h3>
+      <ol>
+        {{ range where $s.routes "dir" "arrive" }}<li><button type="button" class="route-item" data-route-for="{{ $s.id }}" data-n="{{ .n }}"><span class="route-n" style="background:{{ index $colors (sub (int .n) 1) | safeCSS }}">{{ .n }}</span><span><strong>{{ .title }}</strong>{{ .text }}</span></button></li>{{ end }}
+      </ol>
+      {{ with where $s.routes "dir" "leave" }}
+      <h3>Heading out: what changes</h3>
+      <ol>
+        {{ range . }}<li><button type="button" class="route-item" data-route-for="{{ $s.id }}" data-n="{{ .n }}"><span class="route-n" style="background:{{ index $colors (sub (int .n) 1) | safeCSS }}">{{ .n }}</span><span><strong>{{ .title }}</strong>{{ .text }}</span></button></li>{{ end }}
+      </ol>
+      {{ end }}
+      {{ with $s.places }}
+      <h3>At the school</h3>
+      <ul class="school-places">
+        {{ range . }}<li><strong>{{ .name }}:</strong> {{ .text }}</li>{{ end }}
+      </ul>
+      {{ end }}
+      {{ with $s.unchanged }}<p class="route-unchanged"><strong>Not changing:</strong> {{ . }}</p>{{ end }}
+      <button type="button" class="button small ghost" data-show-all="{{ $s.id }}">Show all routes</button>
+    </div>
+  </div>
+</section>
+{{ end }}
+<section class="section cta">
+  <h2>Tell the City what the school run needs</h2>
+  <p>Ask for left-turn pockets and safe crossings near schools, and traffic calming on the side streets drop-off traffic will use.</p>
+  <div class="hero-buttons">
+    <a class="button" href="{{ "officials/#write" | relURL }}">Email Councilmember Jurado</a>
+    <a class="button ghost" href="{{ "metro/#write" | relURL }}">Email Metro</a>
+    <a class="button ghost" href="{{ "map/" | relURL }}">See the full Eagle Rock map</a>
+  </div>
+</section>
+<script src="{{ "js/school-map.js" | relURL }}?v={{ now.Unix }}"></script>
+{{ end }}

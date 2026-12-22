@@ -1,0 +1,2 @@
+{{ $mailto := printf "mailto:%s?cc=%s&subject=%s&body=%s" (delimit .to ",") site.Params.email (.subject | urlquery) (.body | urlquery) | replaceRE `\+` "%20" }}
+{{ return $mailto }}

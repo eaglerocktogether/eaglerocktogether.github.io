@@ -1,0 +1,19 @@
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-grid">
+    <div>
+      <p class="footer-brand">Eagle Rock Together</p>
+      <p>An independent, volunteer group of Eagle Rock neighbors. Not affiliated with LA Metro or the City of Los Angeles.</p>
+      <p><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+    </div>
+    <ul class="footer-links">
+      {{ range site.Menus.main }}<li><a href="{{ .URL | relURL }}">{{ .Name }}</a></li>{{ end }}
+      <li><a href="{{ site.Params.petition }}" target="_blank" rel="noopener">Sign the petition</a></li>
+    </ul>
+  </div>
+  <p class="credits">
+    Photos: <a href="https://commons.wikimedia.org/wiki/File:Eagle_Rock_at_dusk.jpg" target="_blank" rel="noopener">Eagle Rock at dusk</a> by John M. DeMarco, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>;
+    <a href="https://www.flickr.com/photos/walkeaglerock/11610358554/" target="_blank" rel="noopener">Colorado Blvd</a> by Walk Eagle Rock, <a href="https://creativecommons.org/licenses/by-nc/2.0/" target="_blank" rel="noopener">CC BY-NC 2.0</a>.
+    Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.
+  </p>
+  <p class="credits">&copy; {{ site.Params.copyright_year }} {{ site.Title }}</p>
+</footer>

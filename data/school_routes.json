@@ -1,0 +1,95 @@
+[
+ {
+  "id": "dahlia",
+  "name": "Dahlia Heights Elementary",
+  "address": "5063 Floristan Ave",
+  "routes": [
+   {
+    "n": 1,
+    "dir": "arrive",
+    "title": "From Pasadena or the 134 (westbound Colorado), option 1",
+    "text": "No left into Floristan. Turn left at the Loleta Ave signal. Loleta has no short link to Floristan, so follow Loleta and Glen Aylsa Ave south, then come back north up Floristan to the school."
+   },
+   {
+    "n": 2,
+    "dir": "arrive",
+    "title": "From Pasadena or the 134 (westbound Colorado), option 2",
+    "text": "Drive past Floristan, U-turn at the new Dahlia Dr signal, then turn right into Floristan."
+   },
+   {
+    "n": 3,
+    "dir": "arrive",
+    "title": "From Pasadena or the 134 (westbound Colorado), option 3",
+    "text": "Drive past the school to Townsend Ave, turn left at the signal, then left on Waldran Ave back to Floristan."
+   },
+   {
+    "n": 4,
+    "dir": "leave",
+    "title": "Leaving toward the west, option 1",
+    "text": "No left out of Floristan. Take Waldran Ave to Townsend Ave, then turn left onto westbound Colorado at the signal."
+   },
+   {
+    "n": 5,
+    "dir": "leave",
+    "title": "Leaving toward the west, option 2",
+    "text": "Head south on Floristan Ave to Yosemite Dr and skip Colorado."
+   }
+  ],
+  "unchanged": "Coming from the west and turning right onto Floristan, coming up Floristan from Yosemite Dr, and leaving toward Pasadena or the 134 all still work, so they are not on the map."
+ },
+ {
+  "id": "eagle-rock",
+  "name": "Eagle Rock Elementary",
+  "address": "2057 Fair Park Ave",
+  "routes": [
+   {
+    "n": 1,
+    "dir": "arrive",
+    "title": "From Pasadena or the 134 (westbound Colorado), drop-off option 1",
+    "text": "No left at Caspar Ave anymore. Turn left at the N. Maywood Ave signal, then right on Merton Ave to the car drop-off zone."
+   },
+   {
+    "n": 2,
+    "dir": "arrive",
+    "title": "From Pasadena or the 134 (westbound Colorado), drop-off option 2",
+    "text": "Drive past Caspar to Eagle Rock Blvd, turn left at the signal, then left on Merton Ave to the car drop-off zone."
+   },
+   {
+    "n": 3,
+    "dir": "arrive",
+    "title": "From Pasadena or the 134 (westbound Colorado), pickup",
+    "text": "No left at Caspar Ave anymore. Turn left at the N. Maywood Ave signal, pass the TK and kindergarten entrance, then turn right on Fair Park Ave, where every grade is picked up."
+   }
+  ],
+  "unchanged": "Coming from the west still works: turn right from Colorado onto Eagle Rock Blvd or Caspar Ave. That route is not on the map.",
+  "places": [
+   {
+    "kind": "dropoff",
+    "name": "Car drop-off zone",
+    "text": "On Merton Ave.",
+    "at": [
+     -118.2124217,
+     34.1381113
+    ]
+   },
+   {
+    "kind": "tk",
+    "name": "TK and kindergarten entrance",
+    "text": "On N. Maywood Ave, between Chickasaw Ave and Fair Park Ave.",
+    "at": [
+     -118.2114,
+     34.13627
+    ]
+   },
+   {
+    "kind": "entrance",
+    "name": "Main entrance and pickup",
+    "text": "On Fair Park Ave. All other grades enter here, and everyone is picked up here.",
+    "at": [
+     -118.212757,
+     34.135671
+    ]
+   }
+  ]
+ }
+]

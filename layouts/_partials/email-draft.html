@@ -1,0 +1,13 @@
+{{ $e := .email }}
+<div class="draft" data-draft data-to="{{ delimit $e.to "," }}" data-cc="{{ site.Params.email }}">
+  <div class="letter">
+    <label class="letter-subject"><strong>Subject:</strong> <input type="text" name="subject" value="{{ $e.subject }}"></label>
+    <textarea name="body" rows="18" aria-label="Email text">{{ $e.body }}</textarea>
+  </div>
+  <div class="hero-buttons">
+    <a class="button" data-send href="{{ partial "mailto.html" $e | safeURL }}">{{ .button }}</a>
+    <button class="button ghost" type="button" data-copy="text">Copy email text</button>
+    <button class="button ghost" type="button" data-copy="to">Copy addresses</button>
+  </div>
+</div>
+<script src="{{ "js/email-draft.js" | relURL }}?v={{ now.Unix }}" defer></script>
