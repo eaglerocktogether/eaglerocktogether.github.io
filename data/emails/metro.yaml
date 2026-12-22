@@ -4,7 +4,7 @@
 # and the editable draft on the Metro Resources page, update automatically.
 # The email to Councilmember Jurado works the same way: data/emails/jurado.yaml.
 #
-# - Keep [YOUR NAME] so senders remember to sign it.
+# - Text in [BRACKETS] is for each sender to fill in or delete. Keep the brackets so it stands out.
 # - Leave a blank line between paragraphs.
 # - EagleRockTogether@gmail.com (the `email` setting in hugo.toml) is cc'd automatically.
 
@@ -34,7 +34,9 @@ body: |
 
   At the November community meeting at Occidental College, Councilmember Jurado said that "just because we're supportive of it, it doesn't mean it should get a blank check." Pasadena's segment already uses mixed flow, and Burbank has pushed for it. Please work with us to revise the Eagle Rock segment into a mixed-flow plan that is ADA compliant and safe for pedestrians, and commission an independent, real-world traffic study, including Hill Drive and Yosemite Drive, before the City issues permits.
 
-  I live, work and worship in Eagle Rock, and I walk and drive kids to two schools here.
+  I [LIVE / WORK / WORSHIP] in Eagle Rock.
+
+  [IF IT APPLIES: I walk or drive kids to SCHOOL NAME(S).]
 
   Sincerely,
   [YOUR NAME]

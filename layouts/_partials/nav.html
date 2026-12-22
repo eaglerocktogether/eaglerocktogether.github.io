@@ -3,7 +3,8 @@
     <svg viewBox="0 0 40 28" width="40" height="28" aria-hidden="true"><path d="M2 26c2-9 8-16 18-18 9-1 16 6 18 18z" fill="currentColor"/><path d="M14 17c2-3 5-4 8-3" stroke="#0d2137" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
     <span>Eagle Rock Together</span>
   </a>
-  <ul>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') !== 'true')"><span class="nav-bars" aria-hidden="true"></span>Menu</button>
+  <ul id="site-menu">
     {{ $current := .RelPermalink }}
     {{ range site.Menus.main }}
       {{ $url := .URL | relURL }}

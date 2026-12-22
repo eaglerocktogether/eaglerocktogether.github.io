@@ -31,7 +31,10 @@
     station: icon("station", "BRT"),
     fire: icon("fire", "FS"),
     school: icon("school", "&#x1F3EB;"),
+    library: icon("library", "&#x1F4DA;"),
+    worship: icon("worship", "&#x26EA; Christian Assembly"),
     bikeicon: icon("bikeicon", "&#x1F6B2;"),
+    narrow: icon("narrow", '&#8596; <span class="label-long">Las Flores: </span>1 car<span class="label-long"> at a time</span>'),
   };
   const marker = (f, latlng) => {
     const p = f.properties;
@@ -56,12 +59,15 @@
         <tr><td><span class="pop-lane" style="background:${laneColor(p.wb, p.wb_bus)}"></span></td><td><strong>&#9664; Westbound</strong> (north side): ${laneWords(p.wb, p.wb_bus)}</td></tr>
         <tr><td><span class="pop-lane" style="background:${laneColor(p.eb, p.eb_bus)}"></span></td><td><strong>Eastbound &#9654;</strong> (south side): ${laneWords(p.eb, p.eb_bus)}</td></tr>
       </table><p>${p.text}</p><p class="pop-source">${p.source}</p>${planLinks}`,
-    lfroute: p => `<strong>${p.name}</strong><p>This street keeps a left-turn pocket from eastbound Colorado and leads straight to Las Flores Dr. With one car lane on Colorado, drivers can use it to turn off and continue on Las Flores, a narrow residential street.</p>`,
+    lfroute: p => `<strong>${p.name}</strong><p>This street keeps a left-turn pocket from eastbound Colorado and leads straight to Las Flores Dr. With one car lane on Colorado, drivers can use it to turn off and continue on Las Flores, a residential street with room for only one lane of cars at a time. Cars use it in both directions, but it is not meant for two-way traffic.</p>`,
     bikeroute: () => `<strong>Hill Drive bike route</strong>${hill}<p>It connects to Colorado on Live Oak View at the west end (eastbound riders coming from Glendale can turn up here), and on Eagle Rock Blvd, Eagle Vista Dr and Monte Bonito Dr.</p>`,
     bike: () => `<strong>Hill Drive: a bike route today, at risk of cut-through traffic</strong>${hill}<p>Drivers avoiding a one-lane Colorado are expected to cut through on Hill, which puts that quiet route at risk.</p>`,
     bikeicon: () => `<strong>Hill Drive bike route</strong>${hill}`,
     street: p => `<strong>${p.name}</strong><p>Residential street expected to take traffic diverted off a one-lane Colorado Boulevard.</p>${p.text ? `<p>${p.text}</p>` : ""}`,
+    narrow: p => `<strong>${p.name}</strong><p>${p.text}</p>`,
     intersection: p => `<strong>${p.name}</strong><p>Intersection of concern for pedestrian safety and cut-through traffic.</p>`,
+    worship: p => `<strong>${p.name}</strong><p>${p.address}</p><p>${p.text}</p>`,
+    library: p => `<strong>${p.name}</strong><p>${p.address}</p>`,
     school: p => `<strong>${p.name}</strong><p>${p.address}</p>`,
     stop: p => `<strong>Local bus stop: ${p.name}</strong><span class="pop-sub">${p.side === "north" ? "Westbound, north side" : "Eastbound, south side"}</span><p>${p.text}</p><p>${p.island === true ? "The bus stops in the travel lane at a boarding island. The bike lane runs behind the island, so riders step across the bike lane to reach the bus." : p.island === false ? "The bus stops at the curb." : "Curb bus zone."}</p>`,
     station: p => `<strong>BRT station: ${p.name}</strong>${p.text ? `<p>${p.text}</p>` : ""}`,
@@ -83,9 +89,11 @@
     ["Left turns that lead to Las Flores", ["lfroute"]],
     ["BRT stations", ["station"]],
     ["Local bus stops", ["stop"]],
-    ["Cut-through streets: Hill, Las Flores & more", ["bike", "street", "intersection"]],
+    ["Cut-through streets: Hill, Las Flores & more", ["bike", "street", "intersection", "narrow"]],
     ["Hill Drive bike route", ["bikeroute", "bikeicon"]],
     ["Schools", ["school"]],
+    ["Places of worship", ["worship"]],
+    ["Library", ["library"]],
     ["Fire Station 42", ["fire"]],
   ];
 
@@ -165,9 +173,21 @@
         return L.layerGroup([casing, main]).addTo(map);
       };
       const layers = Object.fromEntries(groups.map(([label, kinds]) => [label, layerFor(kinds)]));
-      L.control.layers(null, layers, { collapsed: window.innerWidth < 760 }).addTo(map);
+      const panel = L.control.layers(null, layers, { collapsed: false }).addTo(map).getContainer();
+      const toggle = L.DomUtil.create("button", "layers-toggle");
+      const setOpen = open => {
+        panel.classList.toggle("closed", !open);
+        toggle.setAttribute("aria-expanded", open);
+        toggle.innerHTML = open ? "Hide layers &#9650;" : "Layers &#9660;";
+      };
+      toggle.type = "button";
+      toggle.addEventListener("click", () => setOpen(panel.classList.contains("closed")));
+      panel.prepend(toggle);
+      setOpen(window.innerWidth >= 760);
       const bounds = L.geoJSON(pick(["lanes"])).getBounds();
-      map.fitBounds(bounds, { padding: [20, 20] });
+      const frame = () => map.invalidateSize({ animate: false }).fitBounds(bounds, { padding: [20, 20], animate: false });
+      if (el.clientWidth && el.clientHeight) frame();
+      else new ResizeObserver((_, seen) => el.clientWidth && el.clientHeight && (seen.disconnect(), frame())).observe(el);
       toggleLabels();
       summarize(data.features);
     });

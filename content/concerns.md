@@ -39,6 +39,10 @@ concerns:
 
       This is going to worsen traffic, make U-turns unavoidable, and block residents from easily coming and going.
 
+      ### Las Flores Drive: room for one car at a time {#las-flores}
+
+      Las Flores Drive, just north of Colorado, is one of the streets drivers are likely to use to get around the backup. Cars travel on it in both directions, but it only has room for one lane of cars at a time. It is not meant for two-way traffic: when two cars meet, one has to give way. It can't safely absorb traffic diverted from Colorado.
+
       ### Metro already uses mixed flow on this line {#mixed-flow}
 
       Mixed flow means buses share the regular lanes with cars instead of taking a lane away. Metro's own bus lane configuration map shows mixed flow on much of this BRT line:
@@ -125,8 +129,8 @@ schools:
     address: "1303 Yosemite Dr"
 
 streets:
-  - "Las Flores Dr, from Lockhaven Ave and Sierra Villa Dr to Eagle Rock Blvd"
-  - "Las Flores Dr, from N. Maywood Ave to Townsend Ave"
+  - "Las Flores Dr, from Lockhaven Ave and Sierra Villa Dr to Eagle Rock Blvd (open both directions, but only wide enough for one car at a time)"
+  - "Las Flores Dr, from N. Maywood Ave to Townsend Ave (open both directions, but only wide enough for one car at a time)"
   - "Ellenwood Pl, and Ellenwood Dr from Colorado Blvd to Hill Dr"
   - "Lockhaven Ave and Townsend Ave, from Colorado Blvd to Las Flores Dr"
   - "Eagle Rock Blvd, from Colorado Blvd to Hill Dr"
