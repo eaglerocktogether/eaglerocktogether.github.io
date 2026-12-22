@@ -3,8 +3,17 @@
 {{ define "main" }}
 <section class="section map-page" id="eagle-rock">
   <h2>Eagle Rock: what changes on Colorado</h2>
-  <p class="lede">Car lanes, left turns, BRT stations, local bus stops and the Hill Drive bike route, from the City's 100% design plans. Tap any marker for details.</p>
-  {{ partial "map.html" (dict "page" . "full" true) }}
+  <div class="map-tabs" role="tablist" aria-label="Choose a map" hidden>
+    <button type="button" role="tab" id="tab-story" aria-controls="story" data-panel="story">The story, step by step</button>
+    <button type="button" role="tab" id="tab-all-layers" aria-controls="all-layers" data-panel="all-layers">Detailed map</button>
+  </div>
+  <div id="story" role="tabpanel" aria-labelledby="tab-story">
+    {{ partial "story-map.html" . }}
+  </div>
+  <div id="all-layers" role="tabpanel" aria-labelledby="tab-all-layers">
+    <p class="lede">Car lanes, left turns, BRT stations and local bus stops from the City's 100% design plans, plus the unofficial Hill Drive bike route and the places neighbors go. Tap any marker for details.</p>
+    {{ partial "map.html" (dict "page" . "full" true) }}
+  </div>
 </section>
 
 <section class="section tinted" id="line">

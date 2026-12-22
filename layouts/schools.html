@@ -8,7 +8,7 @@
 {{ range $i, $s := hugo.Data.school_routes }}
 <section class="section{{ if modBool $i 2 }} tinted{{ end }}" id="{{ $s.id }}">
   <h2>{{ $s.name }}</h2>
-  <p class="lede">{{ $s.address }}. {{ index $.Params.notes $s.id }}</p>
+  <p class="lede long">{{ $s.address }}. {{ index $.Params.notes $s.id }}</p>
   <div class="school-layout">
     <div id="school-map-{{ $s.id }}" class="map school-map" data-school="{{ $s.id }}" data-geojson="{{ "data/school_routes.geojson" | relURL }}?v={{ now.Unix }}" role="region" aria-label="Map of drop-off routes to {{ $s.name }}"></div>
     <div class="route-list">
@@ -40,7 +40,7 @@
   <div class="hero-buttons">
     <a class="button" href="{{ "officials/#write" | relURL }}">Email Councilmember Jurado</a>
     <a class="button ghost" href="{{ "metro/#write" | relURL }}">Email Metro</a>
-    <a class="button ghost" href="{{ "map/" | relURL }}">See the full Eagle Rock map</a>
+    <a class="button ghost" href="{{ "map/#all-layers" | relURL }}">See the full Eagle Rock map</a>
   </div>
 </section>
 <script src="{{ "js/school-map.js" | relURL }}?v={{ now.Unix }}"></script>

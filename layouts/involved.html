@@ -24,12 +24,12 @@
   <a class="button" href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
 </section>
 
+<script src="{{ "js/copy.js" | relURL }}?v={{ now.Unix }}"></script>
 <script>
 document.querySelectorAll("[data-share]").forEach(b => b.addEventListener("click", async () => {
   const url = b.dataset.share;
   if (navigator.share) return navigator.share({ title: "Eagle Rock Together", url }).catch(() => {});
-  await navigator.clipboard.writeText(url);
-  b.textContent = "Link copied!";
+  b.textContent = await window.copyText(url) ? "Link copied!" : url;
 }));
 </script>
 {{ end }}

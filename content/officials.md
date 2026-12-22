@@ -3,7 +3,7 @@ title: "Elected Officials"
 description: "Contact Councilmember Ysabel Jurado and the Council District 14 team about the BRT on Colorado Boulevard."
 layout: "officials"
 
-office: "Council District 14 · Councilmember Ysabel Jurado"
+office: "Council District 14 · Councilmember Ysabel Jurado"
 office_url: "https://cd14.lacity.gov/"
 
 # The email to Councilmember Jurado (recipients, subject, text) lives in data/email.yaml.

@@ -4,7 +4,7 @@
     <span>Eagle Rock Together</span>
   </a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') !== 'true')"><span class="nav-bars" aria-hidden="true"></span>Menu</button>
-  <ul id="site-menu">
+  <ul id="site-menu" onclick="this.previousElementSibling.setAttribute('aria-expanded', 'false')">
     {{ $current := .RelPermalink }}
     {{ range site.Menus.main }}
       {{ $url := .URL | relURL }}

@@ -18,7 +18,7 @@
   });
   const popup = p => `<strong>${p.n}. ${p.name}</strong><span class="pop-sub">${p.city}</span>${p.note ? `<p>${p.note}</p>` : ""}`;
 
-  const map = L.map(el, { scrollWheelZoom: false }).setView([34.155, -118.25], 12);
+  const map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.25 }).setView([34.155, -118.25], 12);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
@@ -60,14 +60,23 @@
         pointToLayer: (f, latlng) => L.marker(latlng, { icon: stationIcon(f.properties), title: f.properties.name, riseOnHover: true }),
         onEachFeature: (f, l) => l.bindPopup(popup(f.properties)),
       }).addTo(map);
-      map.fitBounds(route.getBounds(), { padding: [24, 24] });
+      const fit = () => map.invalidateSize({ animate: false }).fitBounds(route.getBounds(), { padding: [24, 24], animate: false });
+      fit();
+      const resized = new ResizeObserver(() => el.clientWidth && fit());
+      resized.observe(el);
+      const settle = () => resized.disconnect();
+      ["pointerdown", "keydown", "wheel"].forEach(e => el.addEventListener(e, settle, { once: true, passive: true }));
       redraw();
       map.on("zoomend", redraw);
-      const resize = () => el.classList.toggle("far", map.getZoom() < 14);
+      const resize = () => {
+        el.classList.toggle("far", map.getZoom() < 14);
+        el.classList.toggle("dots", map.getZoom() < 11.5);
+      };
       map.on("zoomend", resize);
       resize();
       document.querySelectorAll("[data-station]").forEach(a => a.addEventListener("click", e => {
         e.preventDefault();
+        settle();
         const [lat, lon] = a.dataset.station.split(",").map(Number);
         el.scrollIntoView({ behavior: "smooth", block: "center" });
         map.setView([lat, lon], 16);

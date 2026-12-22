@@ -1,0 +1,36 @@
+{{ $keys := dict
+  "turns" (slice (dict "icon" "turn-lost" "mark" "×" "text" "No left turns") (dict "icon" "turn-partial" "mark" "L" "text" "Some left turns") (dict "icon" "turn-kept" "mark" "✓" "text" "Left turns stay") (dict "icon" "school" "mark" "🏫" "text" "School"))
+  "mixed-eastbound" (slice (dict "swatch" "lane-mixed" "text" "Mixed flow: buses and cars share lanes") (dict "swatch" "bus-only" "text" "Buses have their own lane"))
+  "mixed-westbound" (slice (dict "swatch" "lane-mixed" "text" "Mixed flow: buses and cars share lanes") (dict "swatch" "bus-only" "text" "Buses have their own lane"))
+  "one-lane" (slice (dict "swatch" "lane-one" "text" "One car lane") (dict "swatch" "lane-more" "text" "Two or more car lanes") (dict "swatch" "cut" "text" "Likely cut-through street"))
+  "parking" (slice (dict "swatch" "park-removed" "text" "Parking removed") (dict "swatch" "park-kept" "text" "Parking kept") (dict "swatch" "park-new" "text" "New parking"))
+}}
+{{ $chapters := .Params.chapters }}
+<div class="story" data-story>
+  <ol class="story-steps" aria-label="Story steps">
+    {{ range $i, $c := $chapters }}<li><a href="#story-{{ $c.id }}"><span class="step-n">{{ add $i 1 }}</span>{{ $c.short }}</a></li>{{ end }}
+  </ol>
+  <div class="story-layout">
+    <div id="story-map" class="map story-map" role="region" aria-label="Simplified map for the current story step" data-geojson="{{ "data/map.geojson" | relURL }}?v={{ now.Unix }}" data-parking="{{ "data/parking.geojson" | relURL }}?v={{ now.Unix }}"></div>
+    <div class="story-chapters">
+      {{ range $i, $c := $chapters }}
+      <article class="story-chapter" id="story-{{ $c.id }}" tabindex="-1" data-scene="{{ $c.scene }}"{{ with $c.bounds }} data-bounds="{{ jsonify . }}"{{ end }}{{ with $c.phone_bounds }} data-phone-bounds="{{ jsonify . }}"{{ end }}>
+        <p class="story-count">Step {{ add $i 1 }} of {{ len $chapters }}</p>
+        <h3>{{ $c.title }}</h3>
+        <ul class="story-key" aria-label="Map key">
+          {{ range index $keys $c.scene }}<li>{{ if .icon }}<span class="map-icon {{ .icon }}" aria-hidden="true">{{ .mark }}</span>{{ else }}<span class="swatch {{ .swatch }}"></span>{{ end }}{{ .text }}</li>{{ end }}
+        </ul>
+        {{ $c.text | $.Page.RenderString (dict "display" "block") }}
+        {{ with $c.source }}<p class="story-source">{{ . }}</p>{{ end }}
+        {{ with $c.link }}<p><a href="{{ strings.TrimPrefix "/" . | relURL }}">{{ $c.link_text }} &rarr;</a></p>{{ end }}
+      </article>
+      {{ end }}
+      <div class="story-nav" hidden>
+        <button type="button" class="button small ghost" data-step="-1">&larr; Back</button>
+        <button type="button" class="button small" data-step="1">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+  <p class="map-note">Simplified from the City's 100% design plans (July 2026) and Metro's Eagle Rock roll plot (Nov. 2026). Mixed flow and lane changes are shown at the nearest cross street. Tap a marker for details.</p>
+</div>
+<script src="{{ "js/story-map.js" | relURL }}?v={{ now.Unix }}" defer></script>

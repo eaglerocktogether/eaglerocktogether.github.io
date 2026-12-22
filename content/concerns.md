@@ -24,7 +24,7 @@ concerns:
       - riders crossing bike lanes at local stops
       - riders crossing traffic to reach center platforms
 
-      At about 15 local stops, riders must step across a bike lane to board or exit the bus. Research for the Massachusetts DOT found this layout raises the risk of collisions between riders and cyclists, especially for riders who are blind or have hearing or mobility disabilities. Seniors, children and riders with disabilities will be stepping into the path of fast-moving bikes and e-bikes. The ADA requires these routes to be safely accessible.
+      At 8 local bus stops, plus the eastbound BRT platform at Sierra Villa Dr, riders must step across a bike lane to board or exit the bus. Research for the Massachusetts DOT found this layout raises the risk of collisions between riders and cyclists, especially for riders who are blind or have hearing or mobility disabilities. Seniors, children and riders with disabilities will be stepping into the path of fast-moving bikes and e-bikes. The ADA requires these routes to be safely accessible.
 
       Many Eagle Rock students walk to school, many neighbors walk to worship services, and they all share these sidewalks and crossings with everyone else. Keeping pedestrians safe has to come first.
 
@@ -51,19 +51,19 @@ concerns:
       - **The 134 freeway:** between North Hollywood and Burbank, and between Eagle Rock and Pasadena.
       - **Burbank:** short stretches on and near Olive Ave and at the start of Glenoaks Blvd.
       - **Glendale:** the north end of Central Ave, and one direction near the 2 freeway. Most of Glendale has bus lanes.
-      - **Eagle Rock itself:** the City's 100% plans have no bus lanes from Ellenwood Dr to El Rio Ave, where buses share 2 lanes each way with traffic. Westbound on W. Broadway, eastbound from Holbrook St to the 134, and westbound from the 134 to Linda Rosa, buses also run in mixed flow. [See it on the Eagle Rock map](/map/) (light blue stripes).
+      - **Eagle Rock itself:** the City's 100% plans have no bus lanes from Ellenwood Dr to El Rio Ave, where buses share 2 lanes each way with traffic. Westbound on W. Broadway, eastbound from Holbrook St to the 134, and westbound from the 134 to Linda Rosa, buses also run in mixed flow. [See it on the Eagle Rock map](/map/#story-mixed-flow) (light blue).
 
       If mixed flow works for Pasadena, for the freeway, and for a block of Eagle Rock, it can work for the rest of Colorado Boulevard.
 
       We are asking for a mixed-flow plan for Eagle Rock too. [See mixed flow on the full BRT map](/map/#line)
 
-      ### Hill Drive: a safe bike route today {#hill-drive}
+      ### Hill Drive: an unofficial, safer bike route today {#hill-drive}
 
-      Hill Drive runs parallel to Colorado across the north side of Eagle Rock (marked on the map). It's a quieter residential street, and cyclists ride it safely today without mixing with buses or with bus riders stepping on and off.
+      Hill Drive runs parallel to Colorado across the north side of Eagle Rock (marked on the map). It's a quieter residential street, and cyclists ride it today as an unofficial, safer alternative to Colorado, without mixing with buses or with bus riders stepping on and off.
 
       **How much longer is it?** Riding from Eagle Rock Blvd to Eagle Vista Dr is 1.9 miles via Hill Drive and 1.25 miles on Colorado, with more climbing on Hill. For a typical rider, that adds about 6 to 7 minutes each way: about 16 minutes instead of 10 eastbound, and 11 instead of 4 westbound. On an e-bike, the difference is smaller.
 
-      That makes Hill a natural, low-stress bike route across Eagle Rock, but only if it stays quiet. The design is expected to push drivers onto Hill to avoid a one-lane Colorado. More cars on Hill mean less safety for the cyclists who ride it now. Traffic calming on Hill Drive should be in place before construction begins.
+      It isn't an official City bike route. It is a natural, low-stress way to ride across Eagle Rock, but only if it stays quiet. The design is expected to push drivers onto Hill to avoid a one-lane Colorado. More cars on Hill mean less safety for the cyclists who ride it now. Traffic calming on Hill Drive should be in place before construction begins.
 
       ### Air quality {#air}
 
@@ -73,7 +73,7 @@ concerns:
 
       ### Mature trees {#trees}
 
-      The plans remove 17 healthy street trees, mostly crape myrtles in the median, and Metro says it will often replace removed trees at a 2:1 ratio. But saplings don't replace what we lose:
+      The plans remove 17 street trees, 16 of them rated in good health. Fourteen are in the medians, mostly crape myrtles. Metro says it will often replace removed trees at a 2:1 ratio. But saplings don't replace what we lose:
 
       - **Many don't survive.** On a major Oakland boulevard, 34% of newly planted street trees were dead or removed within two years (USDA Forest Service). Baltimore's transportation corridors averaged 20% tree deaths per year, against 6.6% citywide.
       - **They take decades.** New trees can take 26 to 40 years just to become net carbon reducers.
@@ -127,6 +127,8 @@ schools:
     address: "1750 Yosemite Dr"
   - name: "Rockdale Elementary School"
     address: "1303 Yosemite Dr"
+  - name: "Eagle Rock Montessori School"
+    address: "1439 and 1443 Colorado Blvd"
 
 streets:
   - "Las Flores Dr, from Lockhaven Ave and Sierra Villa Dr to Eagle Rock Blvd (open both directions, but only wide enough for one car at a time)"

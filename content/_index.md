@@ -23,4 +23,19 @@ asks:
     text: "Protect the street parking, customer drop-off and loading access that Colorado Boulevard's shops, restaurants, clinics and other small businesses depend on. Metro's proposed BRT designs show a net loss of 198 of 334 street parking spaces — approximately 59%. Preserve access to local businesses and places of worship, and establish meaningful business mitigation measures before construction begins."
   - title: "Ensure Transparency and Government Accountability"
     text: "Require updated traffic studies, independent safety and accessibility assessments, transparent project designs, meaningful community engagement and documented mitigation commitments before construction permits are issued."
+
+victories_intro: "What neighbors have achieved by speaking up together."
+victories:
+  - title: "Mayor Raman's Office"
+    text: "Conversation with Mayor Raman's scheduling team to meet in January to discuss our concerns and ideas."
+  - title: "Business Interruption Fund"
+    text: "Letter from AD52/Assemblymember Caloza and subsequent commitment to a business interruption fund."
+  - title: "Local Leaders Speak Up"
+    text: "CD14/Councilmember Jurado and Eagle Rock Neighborhood Council letters calling for business and safety mitigations."
+  - title: "$100,000 for Safety"
+    text: "Metro's commitment to $100,000 in community safety mitigations and funding for a post-construction study."
+  - title: "Design Changes"
+    text: "Design modifications addressing traffic and safety concerns."
+  - title: "Media Coverage"
+    text: "Nearly a dozen articles and videos highlighting our concerns in [local and national media coverage](/media/)."
 ---

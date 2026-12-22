@@ -1,7 +1,7 @@
 {{ $e := .email }}
 <div class="draft" data-draft data-to="{{ delimit $e.to "," }}" data-cc="{{ site.Params.email }}">
   <div class="letter">
-    <label class="letter-subject"><strong>Subject:</strong> <input type="text" name="subject" value="{{ $e.subject }}"></label>
+    <label class="letter-subject"><strong>Subject:</strong> <textarea name="subject" rows="1">{{ $e.subject }}</textarea></label>
     <textarea name="body" rows="18" aria-label="Email text">{{ $e.body }}</textarea>
   </div>
   <div class="hero-buttons">
@@ -10,4 +10,5 @@
     <button class="button ghost" type="button" data-copy="to">Copy addresses</button>
   </div>
 </div>
+<script src="{{ "js/copy.js" | relURL }}?v={{ now.Unix }}" defer></script>
 <script src="{{ "js/email-draft.js" | relURL }}?v={{ now.Unix }}" defer></script>

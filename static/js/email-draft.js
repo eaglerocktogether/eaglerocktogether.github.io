@@ -3,17 +3,17 @@ document.querySelectorAll("[data-draft]").forEach(draft => {
   const body = draft.querySelector("[name=body]");
   const { to, cc } = draft.dataset;
   const enc = encodeURIComponent;
+  const subjectLine = () => subject.value.replace(/\s+/g, " ").trim();
   const copies = {
-    text: () => "Subject: " + subject.value + "\n\n" + body.value,
+    text: () => "Subject: " + subjectLine() + "\n\n" + body.value,
     to: () => to.split(",").concat(cc).join(", "),
   };
   draft.querySelector("[data-send]").addEventListener("click", e => {
-    e.currentTarget.href = "mailto:" + to + "?cc=" + enc(cc) + "&subject=" + enc(subject.value) + "&body=" + enc(body.value);
+    e.currentTarget.href = "mailto:" + to + "?cc=" + enc(cc) + "&subject=" + enc(subjectLine()) + "&body=" + enc(body.value);
   });
   draft.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
-    await navigator.clipboard.writeText(copies[b.dataset.copy]());
-    const label = b.textContent;
-    b.textContent = "Copied!";
-    setTimeout(() => { b.textContent = label; }, 1800);
+    const label = b.dataset.label || (b.dataset.label = b.textContent);
+    b.textContent = await window.copyText(copies[b.dataset.copy]()) ? "Copied!" : "Couldn't copy. Select the text above";
+    setTimeout(() => { b.textContent = label; }, 2500);
   }));
 });
