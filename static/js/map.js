@@ -106,12 +106,12 @@
 
   const groups = [
     ["Car lanes: north stripe westbound, south stripe eastbound", ["lanes"]],
+    ["Businesses", ["business"]],
     ["Left turns", ["turn"]],
     ["BRT stations", ["station"]],
     ["Local bus stops", ["stop"]],
     ["Likely cut-through streets", ["bike", "street", "lfroute", "hillroute", "narrow"]],
     ["Hill Drive bike route (unofficial)", ["bikeroute", "bikeicon"]],
-    ["Businesses", ["business"]],
     ["Schools", ["school"]],
     ["Places of worship", ["worship"]],
     ["Library", ["library"]],

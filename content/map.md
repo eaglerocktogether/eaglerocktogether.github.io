@@ -45,6 +45,24 @@ chapters:
       **What it means:** drivers who turn left at Caspar would use N. Maywood Ave or Eagle Rock Blvd instead. That puts more cars on the blocks around St. Dominic, where children walk to school.
     link: "/schools/#eagle-rock"
     link_text: "See the Eagle Rock Elementary drop-off routes"
+  - id: parking
+    short: "Parking"
+    title: "Where would street parking go away?"
+    scene: parking
+    text: |
+      Metro counts 334 street parking spaces along the route in Eagle Rock today. After the project there would be **136**. That is a net loss of 198, or about 6 in every 10.
+
+      - **West of College View and east of Dahlia,** almost every space goes.
+      - **Around Eagle Rock Blvd and N. Maywood,** most spaces stay.
+
+      **What it means:** customers, patients and people going to worship would have fewer places to park near the door, and more of them would look for parking on side streets.
+
+      The map also shows popular businesses, places of worship and schools. These are the places people come to Eagle Rock to visit. With fewer parking spaces, they would be harder to get to and enjoy.
+
+      Tap a red, gray or blue curb to see how many spaces it has. Tap any icon to see what's there.
+    source: "Counts are the totals printed on Metro's parking sheets (V&A Inc., Aug. 2026). The curb-by-curb labels on the same sheets add up to 6 more removed spaces. Curb positions are approximate."
+    link: "/concerns/#parking"
+    link_text: "Why parking matters to local businesses"
   - id: mixed-flow
     short: "Buses in traffic: east"
     title: "Driving east: where do buses share the road with cars?"
@@ -91,22 +109,4 @@ chapters:
       South of Colorado, the likely cut-through is Merton Ave from Ellenwood Dr to Maywood Ave, then Chickasaw Ave to Argus Dr. Drivers could reach it on Ellenwood, Eagle Rock Blvd or Maywood. It passes St. Dominic School.
     link: "/concerns/#las-flores"
     link_text: "Read more about Las Flores Drive"
-  - id: parking
-    short: "Parking"
-    title: "Where would street parking go away?"
-    scene: parking
-    text: |
-      Metro counts 334 street parking spaces along the route in Eagle Rock today. After the project there would be **136**. That is a net loss of 198, or about 6 in every 10.
-
-      - **West of College View and east of Dahlia,** almost every space goes.
-      - **Around Eagle Rock Blvd and N. Maywood,** most spaces stay.
-
-      **What it means:** customers, patients and people going to worship would have fewer places to park near the door, and more of them would look for parking on side streets.
-
-      The map also shows popular businesses, places of worship and schools. These are the places people come to Eagle Rock to visit. With fewer parking spaces, they would be harder to get to and enjoy.
-
-      Tap a red, gray or blue curb to see how many spaces it has. Tap any icon to see what's there.
-    source: "Counts are the totals printed on Metro's parking sheets (V&A Inc., Aug. 2026). The curb-by-curb labels on the same sheets add up to 6 more removed spaces. Curb positions are approximate."
-    link: "/concerns/#parking"
-    link_text: "Why parking matters to local businesses"
 ---

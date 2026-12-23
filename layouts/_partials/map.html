@@ -13,8 +13,8 @@
        data-geojson="{{ "data/map.geojson" | relURL }}?v={{ now.Unix }}"
        data-plans="{{ site.Params.plans.eagle_rock }}"
        data-metro="{{ site.Params.plans.metro }}"{{ if $home }}
-       data-show="lanes station fire business"{{ end }}></div>
-  {{ if $home }}<p class="map-hint" data-view-only="planned">Showing car lanes, BRT stations, popular local businesses and the fire station. Tap <strong>Layers</strong> on the map to add left turns, cut-through streets, bus stops, schools, places of worship and more.</p>{{ end }}
+       data-show="lanes station fire"{{ end }}></div>
+  {{ if $home }}<p class="map-hint" data-view-only="planned">Showing car lanes, BRT stations and the fire station. Tap <strong>Layers</strong> on the map to add popular businesses, left turns, cut-through streets, bus stops, schools, places of worship and more.</p>{{ end }}
   <ul class="map-legend" aria-label="Map legend">
     <li class="legend-wide"><span class="swatch-pair"><span style="background:#d7191c"></span><span style="background:#0072b2"></span></span><span>Colorado is drawn as two stripes: <strong>north stripe = westbound, south stripe = eastbound</strong></span></li>
     <li data-view-only="planned"><span class="swatch lane-one"></span>Red: 1 car lane</li>
