@@ -9,12 +9,12 @@
   </div>
   <p class="lane-view-note" data-view-only="today" hidden>Today there are <strong>2 car lanes each way</strong> on the whole route through Eagle Rock.</p>
   <p class="lane-view-note" data-view-only="change" hidden><strong>Red = one car lane removed.</strong> From Eagle Rock Blvd to Holbrook St, about 1.1 miles, Colorado goes from 2 car lanes each way to 1. That space goes mainly to the bus lanes in the center.</p>
-  <div id="map" class="map{{ if $full }} full{{ end }}" role="region" aria-label="Interactive map of the BRT changes on Colorado Boulevard and Broadway in Eagle Rock: car lanes, left turns, BRT stations, local bus stops, schools, places of worship, Eagle Rock Branch Library, parks, and the unofficial Hill Drive bike route"
+  <div id="map" class="map{{ if $full }} full{{ end }}" role="region" aria-label="Interactive map of the BRT changes on Colorado Boulevard and Broadway in Eagle Rock: car lanes, left turns, BRT stations, local bus stops, businesses, schools, places of worship, Eagle Rock Branch Library, parks, and the unofficial Hill Drive bike route"
        data-geojson="{{ "data/map.geojson" | relURL }}?v={{ now.Unix }}"
        data-plans="{{ site.Params.plans.eagle_rock }}"
        data-metro="{{ site.Params.plans.metro }}"{{ if $home }}
-       data-show="lanes station fire"{{ end }}></div>
-  {{ if $home }}<p class="map-hint" data-view-only="planned">Showing car lanes, BRT stations and the fire station. Tap <strong>Layers</strong> on the map to add left turns, cut-through streets, bus stops, schools, places of worship and more.</p>{{ end }}
+       data-show="lanes station fire business"{{ end }}></div>
+  {{ if $home }}<p class="map-hint" data-view-only="planned">Showing car lanes, BRT stations, popular local businesses and the fire station. Tap <strong>Layers</strong> on the map to add left turns, cut-through streets, bus stops, schools, places of worship and more.</p>{{ end }}
   <ul class="map-legend" aria-label="Map legend">
     <li class="legend-wide"><span class="swatch-pair"><span style="background:#d7191c"></span><span style="background:#0072b2"></span></span><span>Colorado is drawn as two stripes: <strong>north stripe = westbound, south stripe = eastbound</strong></span></li>
     <li data-view-only="planned"><span class="swatch lane-one"></span>Red: 1 car lane</li>
@@ -28,9 +28,10 @@
     <li data-layer="turn"><span class="map-icon turn-kept">&check;</span>Left turns kept</li>
     <li data-layer="station"><span class="map-icon station">BRT</span>BRT station platform</li>
     <li data-layer="stop"><span class="map-icon stop">B</span>Local Metro / DASH bus stop</li>
-    <li data-layer="street"><span class="swatch cut"></span>Cut-through risk: Hill Dr, Las Flores Dr, and streets with a left turn from eastbound Colorado that leads to Las Flores or up to Hill</li>
+    <li data-layer="street"><span class="swatch cut"></span>Cut-through risk: Hill Dr, Las Flores Dr, and streets with a left turn from eastbound Colorado that leads to Las Flores or up to Hill. South of Colorado: Merton Ave, Chickasaw Ave, and the blocks of Ellenwood, Eagle Rock Blvd and Maywood that connect them</li>
     <li data-layer="narrow"><span class="map-icon narrow">&#8596; 1 car</span>Las Flores Dr: cars go both directions, but there is room for only one lane of cars at a time</li>
     <li data-layer="bikeicon"><span class="map-icon bikeicon">&#x1F6B2;</span><span class="swatch bikeroute"></span>Hill Drive bike route: unofficial, but a quieter, safer way to ride than Colorado. Linked to Colorado by Live Oak View, Eagle Rock Blvd, Eagle Vista and Monte Bonito</li>
+    <li data-layer="business"><span class="map-icon business">&#x1F374;</span><span class="map-icon business">&#x1F6CD;&#xFE0F;</span><span class="map-icon business">&#x1F3AD;</span>Popular businesses: food and drink, shops and services, classes and fun</li>
     <li data-layer="school"><span class="map-icon school">&#x1F3EB;</span>School</li>
     <li data-layer="worship"><span class="map-icon worship">&#x26EA;</span>Place of worship</li>
     <li data-layer="library"><span class="map-icon library">&#x1F4DA;</span>Eagle Rock Branch Library</li>

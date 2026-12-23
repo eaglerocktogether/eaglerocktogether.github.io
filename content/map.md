@@ -17,7 +17,7 @@ chapters:
 
       **What it means:** to reach a street marked with a red ×, you may have to drive past it, then make a U-turn or loop around the block.
 
-      The next two steps zoom in on the schools closest to Colorado.
+      The next two maps zoom in on the schools closest to Colorado.
   - id: dahlia-heights
     short: "Dahlia Heights"
     title: "Left turns near Dahlia Heights and Eagle Rock Montessori"
@@ -87,6 +87,8 @@ chapters:
       - **Driving west,** it starts at the 134.
 
       **What it means:** some drivers are likely to cut through on Las Flores Dr and Hill Dr to get around the backup. Las Flores only has room for one car at a time.
+
+      South of Colorado, the likely cut-through is Merton Ave from Ellenwood Dr to Maywood Ave, then Chickasaw Ave to Argus Dr. Drivers could reach it on Ellenwood, Eagle Rock Blvd or Maywood. It passes St. Dominic School.
     link: "/concerns/#las-flores"
     link_text: "Read more about Las Flores Drive"
   - id: parking
@@ -101,7 +103,9 @@ chapters:
 
       **What it means:** customers, patients and people going to worship would have fewer places to park near the door, and more of them would look for parking on side streets.
 
-      Tap a red, gray or blue curb to see how many spaces it has.
+      The map also shows popular businesses, places of worship and schools. These are the places people come to Eagle Rock to visit. With fewer parking spaces, they would be harder to get to and enjoy.
+
+      Tap a red, gray or blue curb to see how many spaces it has. Tap any icon to see what's there.
     source: "Counts are the totals printed on Metro's parking sheets (V&A Inc., Aug. 2026). The curb-by-curb labels on the same sheets add up to 6 more removed spaces. Curb positions are approximate."
     link: "/concerns/#parking"
     link_text: "Why parking matters to local businesses"

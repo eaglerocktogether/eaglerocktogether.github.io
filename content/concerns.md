@@ -138,6 +138,9 @@ streets:
   - "Eagle Rock Blvd, from Colorado Blvd to Hill Dr"
   - "Mt. Royal Dr, from Colorado Blvd to Hill Dr"
   - "Hill Dr"
+  - "Merton Ave, from Ellenwood Dr to Maywood Ave"
+  - "Chickasaw Ave, from Maywood Ave to Argus Dr"
+  - "Ellenwood Dr, Eagle Rock Blvd and Maywood Ave, where they connect Colorado Blvd to Merton Ave"
   - "Yosemite Dr"
 
 intersections:

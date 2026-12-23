@@ -5,21 +5,32 @@
   "one-lane" (slice (dict "swatch" "lane-one" "text" "One car lane") (dict "swatch" "lane-more" "text" "Two or more car lanes") (dict "swatch" "cut" "text" "Likely cut-through street"))
   "parking" (slice (dict "swatch" "park-removed" "text" "Parking removed") (dict "swatch" "park-kept" "text" "Parking kept") (dict "swatch" "park-new" "text" "New parking"))
 }}
+{{ $places := slice (dict "kind" "business" "mark" "🍴" "text" "Businesses") (dict "kind" "worship" "mark" "⛪" "text" "Places of worship") (dict "kind" "school" "mark" "🏫" "text" "Schools") }}
 {{ $chapters := .Params.chapters }}
 <div class="story" data-story>
-  <ol class="story-steps" aria-label="Story steps">
-    {{ range $i, $c := $chapters }}<li><a href="#story-{{ $c.id }}"><span class="step-n">{{ add $i 1 }}</span>{{ $c.short }}</a></li>{{ end }}
-  </ol>
+  <div class="story-top" hidden>
+    <p class="story-help">This is a short tour of {{ len $chapters }} maps. <strong>Tap <span class="nowrap">Next &rarr;</span></strong> to go to the next map.</p>
+    <div class="story-bar">
+      <button type="button" class="button small ghost" data-step="-1">&larr; Back</button>
+      <p class="story-count" aria-live="polite">Map <span data-story-n>1</span> of {{ len $chapters }}</p>
+      <button type="button" class="button small" data-step="1">Next &rarr;</button>
+    </div>
+    <div class="story-progress" aria-hidden="true"><span></span></div>
+  </div>
   <div class="story-layout">
     <div id="story-map" class="map story-map" role="region" aria-label="Simplified map for the current story step" data-geojson="{{ "data/map.geojson" | relURL }}?v={{ now.Unix }}" data-parking="{{ "data/parking.geojson" | relURL }}?v={{ now.Unix }}"></div>
     <div class="story-chapters">
       {{ range $i, $c := $chapters }}
       <article class="story-chapter" id="story-{{ $c.id }}" tabindex="-1" data-scene="{{ $c.scene }}"{{ with $c.bounds }} data-bounds="{{ jsonify . }}"{{ end }}{{ with $c.phone_bounds }} data-phone-bounds="{{ jsonify . }}"{{ end }}>
-        <p class="story-count">Step {{ add $i 1 }} of {{ len $chapters }}</p>
         <h3>{{ $c.title }}</h3>
         <ul class="story-key" aria-label="Map key">
           {{ range index $keys $c.scene }}<li>{{ if .icon }}<span class="map-icon {{ .icon }}" aria-hidden="true">{{ .mark }}</span>{{ else }}<span class="swatch {{ .swatch }}"></span>{{ end }}{{ .text }}</li>{{ end }}
         </ul>
+        {{ if eq $c.scene "parking" }}
+        <div class="story-places" role="group" aria-label="Show or hide places on the map">
+          {{ range $places }}<button type="button" data-place="{{ .kind }}" aria-pressed="true"><span class="map-icon {{ .kind }}" aria-hidden="true">{{ .mark }}</span>{{ .text }}</button>{{ end }}
+        </div>
+        {{ end }}
         {{ $c.text | $.Page.RenderString (dict "display" "block") }}
         {{ with $c.source }}<p class="story-source">{{ . }}</p>{{ end }}
         {{ with $c.link }}<p><a href="{{ strings.TrimPrefix "/" . | relURL }}">{{ $c.link_text }} &rarr;</a></p>{{ end }}
@@ -31,6 +42,12 @@
       </div>
     </div>
   </div>
+  <nav class="story-topics" aria-label="Jump to a topic">
+    <p>Or jump to a topic:</p>
+    <ul>
+      {{ range $chapters }}<li><a href="#story-{{ .id }}">{{ .short }}</a></li>{{ end }}
+    </ul>
+  </nav>
   <p class="map-note">Simplified from the City's 100% design plans (July 2026) and Metro's Eagle Rock roll plot (Nov. 2026). Mixed flow and lane changes are shown at the nearest cross street. Tap a marker for details.</p>
 </div>
 <script src="{{ "js/story-map.js" | relURL }}?v={{ now.Unix }}" defer></script>

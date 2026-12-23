@@ -3,7 +3,7 @@
   if (!el || !window.L) return;
 
   const compact = window.innerWidth < 1000;
-  const { geojson, plans, metro, show = compact ? "lanes turn station" : "" } = el.dataset;
+  const { geojson, plans, metro, show = compact ? "lanes turn station business" : "" } = el.dataset;
   const shown = kinds => !show || kinds.some(k => show.split(" ").includes(k));
   const link = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
   const planLinks = `<p>${link(plans, "Open the 100% design plans")}<br>${link(metro, "Metro project page")}</p>`;
@@ -53,8 +53,10 @@
     bikeicon: icon("bikeicon", "&#x1F6B2;"),
     narrow: icon("narrow", '&#8596; <span class="label-long">Las Flores: </span>1 car<span class="label-long"> at a time</span>'),
   };
+  const businessIcons = { food: icon("business", "&#x1F374;"), shop: icon("business", "&#x1F6CD;&#xFE0F;"), class: icon("business", "&#x1F3AD;") };
   const marker = (f, latlng) => {
     const p = f.properties;
+    if (p.kind === "business") return L.marker(latlng, { icon: businessIcons[p.type], alt: p.name, riseOnHover: true, zIndexOffset: -500 });
     if (p.label) return L.marker(latlng, { icon: icon(`worship named ${p.side || ""}`, `&#x26EA; ${p.label}`), alt: p.name, riseOnHover: true });
     return L.marker(latlng, { icon: icons[p.kind === "turn" ? p.status : p.kind], alt: p.name, riseOnHover: true });
   };
@@ -81,9 +83,10 @@
     bikeroute: () => `<strong>Hill Drive bike route (unofficial)</strong>${hill}<p>It connects to Colorado on Live Oak View at the west end (eastbound riders coming from Glendale can turn up here), and on Eagle Rock Blvd, Eagle Vista Dr and Monte Bonito Dr.</p>`,
     bike: () => `<strong>Hill Drive: an unofficial bike route today, at risk of cut-through traffic</strong>${hill}<p>Drivers avoiding a one-lane Colorado are expected to cut through on Hill, which puts that quiet route at risk.</p>`,
     bikeicon: () => `<strong>Hill Drive bike route (unofficial)</strong>${hill}`,
-    street: p => `<strong>${p.name}</strong><p>Residential street expected to take traffic diverted off a one-lane Colorado Boulevard.</p>${p.text ? `<p>${p.text}</p>` : ""}`,
+    street: p => `<strong>${p.name}</strong>${p.connector ? "" : "<p>Residential street expected to take traffic diverted off a one-lane Colorado Boulevard.</p>"}${p.text ? `<p>${p.text}</p>` : ""}`,
     narrow: p => `<strong>${p.name}</strong><p>${p.text}</p>`,
     worship: p => `<strong>${p.name}</strong><p>${p.address}</p>${p.text ? `<p>${p.text}</p>` : ""}`,
+    business: p => `<strong>${p.name}</strong><p>${p.address}</p>`,
     park: p => `<strong>${p.name}</strong><p>${p.address}</p>`,
     library: p => `<strong>${p.name}</strong><p>${p.address}</p>`,
     school: p => `<strong>${p.name}</strong><p>${p.address}</p>`,
@@ -106,8 +109,9 @@
     ["Left turns", ["turn"]],
     ["BRT stations", ["station"]],
     ["Local bus stops", ["stop"]],
-    ["Cut-through streets and left turns to Las Flores & Hill", ["bike", "street", "lfroute", "hillroute", "narrow"]],
+    ["Likely cut-through streets", ["bike", "street", "lfroute", "hillroute", "narrow"]],
     ["Hill Drive bike route (unofficial)", ["bikeroute", "bikeicon"]],
+    ["Businesses", ["business"]],
     ["Schools", ["school"]],
     ["Places of worship", ["worship"]],
     ["Library", ["library"]],

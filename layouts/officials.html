@@ -16,7 +16,23 @@
   </div>
 </section>
 
-<section class="section tinted" id="write">
+{{ with .Params.partners }}
+<section class="section tinted" id="city-departments">
+  <h2>City departments we're talking with</h2>
+  <p class="lede">Along with the Councilmember's office, we are in conversation with the City departments that shape how Colorado Boulevard is built and run.</p>
+  <div class="partners">
+    {{ range . }}
+    <div class="partner">
+      <h3>{{ .name }}</h3>
+      <p>{{ .text }}</p>
+      <p><a href="{{ .url }}" target="_blank" rel="noopener">Visit their website &rarr;</a></p>
+    </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+<section class="section" id="write">
   <h2>Write to Councilmember Jurado</h2>
   <p class="lede">Ask the Councilmember to work together with neighbors on a safe, workable BRT. Personal emails are the most effective. Before you send it, replace the parts in [BRACKETS] near the end: whether you live, work or worship here, your kids' schools, and your name. Delete anything that doesn't apply to you, and add a sentence of your own if you can.</p>
   {{ partial "email-draft.html" (dict "email" $e "button" "Email Councilmember Jurado") }}

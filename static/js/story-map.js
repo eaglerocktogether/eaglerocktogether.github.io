@@ -4,9 +4,12 @@
 
   const C = { red: "#d7191c", sky: "#56b4e9", navy: "#0d2137", pink: "#cc79a7", gray: "#8a97a5", blue: "#2563c9", ink: "#1a1a1a" };
   const chapters = [...document.querySelectorAll(".story-chapter")];
-  const steps = [...document.querySelectorAll(".story-steps a")];
-  const nav = document.querySelector(".story-nav");
-  const [back, next] = nav.querySelectorAll("button");
+  const steps = [...document.querySelectorAll(".story-topics a")];
+  const navs = [...document.querySelectorAll(".story-top, .story-nav")];
+  const moves = [...document.querySelectorAll(".story [data-step]")];
+  const places = [...document.querySelectorAll(".story [data-place]")];
+  const count = document.querySelector("[data-story-n]");
+  const progress = document.querySelector(".story-progress span");
   const tabs = [...document.querySelectorAll("[data-panel]")];
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -89,18 +92,34 @@
     };
 
     const oneLane = () => [
-      ...[...pick("bike"), ...pick("street").filter(f => f.properties.name === "Las Flores Drive")].map(f =>
+      ...[...pick("bike"), ...pick("street").filter(f => f.properties.south || f.properties.name === "Las Flores Drive")].map(f =>
         L.geoJSON(f, { style: { color: C.pink, weight: 6, opacity: 1 } }).bindTooltip(f.properties.name, { sticky: true })),
       ...lanes.map(lane => L.polyline(lane.latlngs, { color: C.ink, weight: 17, lineCap: "butt", interactive: false })),
       ...lanes.flatMap(lane => [["wb", 4, "Driving west"], ["eb", -4, "Driving east"]].map(([dir, px, words]) =>
         L.polyline(offsetLine(lane.latlngs, px), { color: lane[dir] === 1 ? C.red : C.gray, weight: 6, opacity: 1, lineCap: "butt" })
           .bindTooltip(`${words}: ${lane[`${dir}_today`]} car lanes today, ${lane[dir]} planned`, { sticky: true }))),
-      label([34.1392, -118.2045], "<b>2 car lanes each way today,<br>1 each way planned</b>", "bottom", "one"),
+      label([34.1392, -118.1985], "<b>2 car lanes each way today,<br>1 each way planned</b>", "bottom", "one", 92),
       label([34.1445, -118.1965], "Hill Dr", "top"),
       label([34.1413, -118.2075], "Las Flores Dr", "top"),
+      ...(narrow()
+        ? [label([34.1378, -118.2222], "Merton & Chickasaw", "bottom")]
+        : [label([34.1380, -118.2160], "Merton Ave", "bottom"), label([34.1376, -118.2095], "Chickasaw Ave", "bottom")]),
     ];
 
     const curbStyle = { removed: [C.red, "Parking removed"], kept: [C.gray, "Parking kept"], new: [C.blue, "New parking"] };
+    const placeIcons = { food: "&#x1F374;", shop: "&#x1F6CD;&#xFE0F;", class: "&#x1F3AD;", worship: "&#x26EA;", school: "&#x1F3EB;" };
+    const colorado = lanes.flatMap(lane => lane.latlngs);
+    const besideCurb = latlng => {
+      const gap = map.getZoom() >= 16 ? 34 : 20;
+      const p = map.latLngToLayerPoint(latlng);
+      const road = colorado.map(ll => map.latLngToLayerPoint(ll)).reduce((a, b) => p.distanceTo(a) < p.distanceTo(b) ? a : b);
+      const dy = p.y - road.y;
+      return Math.abs(p.x - road.x) > gap || Math.abs(dy) >= gap ? latlng : map.layerPointToLatLng([p.x, road.y + Math.sign(dy || 1) * gap]);
+    };
+    const placeMarkers = () => places.filter(b => b.getAttribute("aria-pressed") === "true").flatMap(b => pick(b.dataset.place)).map(({ properties: p, geometry }) =>
+      L.marker(besideCurb(toLatLng(geometry.coordinates)), { icon: icon(p.kind, placeIcons[p.type || p.kind]), alt: p.name, riseOnHover: true })
+        .bindPopup(`<strong>${p.name}</strong><p>${p.address}</p>`)
+        .bindTooltip(p.name, { direction: "top" }));
     const parkingScene = () => {
       const curbs = parking.features.filter(f => f.properties.kind !== "stretch");
       const stretches = parking.features.filter(f => f.properties.kind === "stretch");
@@ -112,7 +131,8 @@
             .bindTooltip(words, { sticky: true }).bindPopup(`<strong>${words}</strong>`);
         }),
         ...stretches.map(({ properties: p, geometry }, i) =>
-          label(toLatLng(geometry.coordinates), `<b>${String(p.net).replace("-", "&minus;")}</b>`, i % 2 ? "bottom" : "top", "net", 28)),
+          label(map.layerPointToLatLng(map.latLngToLayerPoint(toLatLng(geometry.coordinates)).add([0, i % 2 ? 24 : -24])), `<b>${String(p.net).replace("-", "&minus;")}</b>`, i % 2 ? "bottom" : "top", "net", 28)),
+        ...placeMarkers(),
       ];
     };
 
@@ -130,13 +150,18 @@
   let data = null;
   let draw = null;
 
+  const sizeIcons = () => {
+    const { bounds, scene } = chapters[current].dataset;
+    el.classList.toggle("small-icons", !bounds && (scene === "parking" ? map.getZoom() < 16 : narrow()));
+  };
+
   const paint = () => {
     if (!data || !el.clientWidth) return;
     const chapter = chapters[current];
     const close = Boolean(chapter.dataset.bounds);
     map.invalidateSize({ animate: false }).fitBounds(boundsOf(chapter, data), { paddingTopLeft: close ? [16, 10] : [28, 28], paddingBottomRight: close ? [narrow() ? 52 : 56, narrow() ? 36 : 10] : [28, 28], animate: false });
     el.classList.toggle("show-labels", close);
-    el.classList.toggle("small-icons", !close && narrow());
+    sizeIcons();
     layer.clearLayers();
     draw[chapter.dataset.scene](close, close && boundsOf(chapter, data)).forEach(l => layer.addLayer(l));
   };
@@ -145,8 +170,9 @@
     current = i;
     chapters.forEach((c, n) => { c.hidden = n !== i; });
     steps.forEach((s, n) => n === i ? s.setAttribute("aria-current", "step") : s.removeAttribute("aria-current"));
-    back.disabled = i === 0;
-    next.disabled = i === chapters.length - 1;
+    moves.forEach(b => { b.disabled = !chapters[i + Number(b.dataset.step)]; });
+    count.textContent = i + 1;
+    progress.style.width = `${100 * (i + 1) / chapters.length}%`;
     el.setAttribute("aria-label", `Map: ${chapters[i].querySelector("h3").textContent}`);
     map.closePopup();
     paint();
@@ -177,7 +203,15 @@
   };
 
   steps.forEach((s, i) => s.addEventListener("click", e => { e.preventDefault(); go(i); }));
-  [back, next].forEach(b => b.addEventListener("click", () => go(current + Number(b.dataset.step))));
+  moves.forEach(b => b.addEventListener("click", () => go(current + Number(b.dataset.step))));
+  const redraw = scene => {
+    layer.clearLayers();
+    draw[scene]().forEach(l => layer.addLayer(l));
+  };
+  places.forEach(b => b.addEventListener("click", () => {
+    b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
+    if (draw) redraw("parking");
+  }));
   tabs.forEach((t, i) => {
     t.addEventListener("click", () => { showPanel(t.dataset.panel); history.replaceState(null, "", `#${t.dataset.panel}`); });
     t.addEventListener("keydown", e => {
@@ -188,14 +222,13 @@
     });
   });
   map.on("zoomend", () => {
+    sizeIcons();
     const scene = chapters[current].dataset.scene;
-    if (!draw || !["one-lane", "parking"].includes(scene)) return;
-    layer.clearLayers();
-    draw[scene]().forEach(l => layer.addLayer(l));
+    if (draw && ["one-lane", "parking"].includes(scene)) redraw(scene);
   });
 
   document.querySelector(".map-tabs").hidden = false;
-  nav.hidden = false;
+  navs.forEach(n => { n.hidden = false; });
   showPanel("story");
   showChapter(0);
   openHash();
